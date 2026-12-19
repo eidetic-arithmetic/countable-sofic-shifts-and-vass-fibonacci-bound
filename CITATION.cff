@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use these results, please cite the paper."
+title: "Decidability of Conjugacy for Countable Sofic Shifts and the Sharp Fibonacci Bound for Counter Systems"
+type: software
+authors:
+  - family-names: Gray
+    given-names: Jason
+version: "0.1"
+preferred-citation:
+  type: manuscript
+  title: "Decidability of Conjugacy for Countable Sofic Shifts and the Sharp Fibonacci Bound for Counter Systems"
+  authors:
+    - family-names: Gray
+      given-names: Jason
+  year: 2026

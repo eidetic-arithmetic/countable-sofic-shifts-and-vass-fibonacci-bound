@@ -1,0 +1,44 @@
+name: Verify formalization
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify manifest
+        env:
+          VERIFY_LOG_DIR: ${{ runner.temp }}/countable-sofic-shifts-vass-verification
+        run: bash scripts/verify.sh --checks-only
+      - name: Install pinned Lean toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: Lean
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Build library and audit theorem dependencies
+        env:
+          VERIFY_LOG_DIR: ${{ runner.temp }}/countable-sofic-shifts-vass-verification
+        run: bash scripts/verify.sh
+      - name: Retain verification diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: countable-sofic-shifts-vass-verification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/countable-sofic-shifts-vass-verification/
+          if-no-files-found: warn
+          retention-days: 14

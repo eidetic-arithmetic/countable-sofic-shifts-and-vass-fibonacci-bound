@@ -1,0 +1,25 @@
+=== Part I: Countable Sofic Shifts ===
+[PASS] Three-loop conjugacy test matches gcd(a, b) | c on 252 pairs
+[PASS] Three-loop local rules (6, 10, 0, 2): optimal (L, r, s) = (1, -1, -2), verified 1376 windows
+[PASS] Three-loop local rules (2, 3, 0, 35): optimal (L, r, s) = (4, 5, -10), verified 2403 windows
+[PASS] Three-loop local rules (1, 1, 23, 0): optimal (L, r, s) = (12, -11, 12), verified 3681 windows
+[PASS] Three-loop local rules (4, 6, 1, 5): optimal (L, r, s) = (1, 0, -1), verified 616 windows
+[PASS] Total bidirectional three-loop sliding-block windows verified: 8076
+[PASS] Countable SFT 2-block recoding conjugacy verified on 67 edge graphs
+[PASS] Hidden-state 'at most k ones' (k=1..6), duplicated states, and parity shift verified
+[PASS] Uncountable shifts properly rejected by right-resolving SCC test
+
+=== Part II: Sharp Fibonacci Bound for Counter Systems & VASS ===
+[PASS] d = 1: strongly connected unit-increment VASS (1 edges), exact degree = f_2 = 1
+[PASS] d = 2: strongly connected unit-increment VASS (4 edges), exact degree = f_3 = 2
+[PASS] d = 3: strongly connected unit-increment VASS (10 edges), exact degree = f_4 = 3
+[PASS] d = 4: strongly connected unit-increment VASS (16 edges), exact degree = f_5 = 5
+[PASS] d = 5: strongly connected unit-increment VASS (27 edges), exact degree = f_6 = 8
+[PASS] d = 6: strongly connected unit-increment VASS (39 edges), exact degree = f_7 = 13
+[PASS] d = 7: strongly connected unit-increment VASS (62 edges), exact degree = f_8 = 21
+[PASS] Figure 1 (d = 4, m = 4): exact 105 feasible steps from initial stock 17
+[PASS] Compressed witnesses verified for d = 2..16 at n = 2 (d = 16 strong length: 1223 bits)
+[PASS] Compressed witnesses verified for d = 2..16 at n = 8 (d = 16 strong length: 4417 bits)
+[PASS] Compressed witnesses verified for d = 2..16 at n = 100 (d = 16 strong length: 10236 bits)
+
+ALL CHECKS PASSED.
