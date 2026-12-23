@@ -1,0 +1,73 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{eidetics}
+\usepackage{tikz}
+\hypersetup{pdftitle={Eidetics. When three marks multiply},
+ pdfauthor={OpenAI Codex, for Jason Gray's review}}
+\begin{document}
+\renewcommand{\partnamehere}{When three marks multiply}
+\starteidetics{When three marks multiply}
+ {Between two countable binary systems, an onto local rule
+ with at most three inputs per output is guaranteed.
+ Deciding whether two suffice is undecidable.}
+ {From the working volume \emph{Gathering and distinction}.\\
+  Research continuation by OpenAI Codex, pending author review.}
+\section*{The question}
+\begin{quote}
+\large\itshape The act which gathers the many into one is
+also the act which differentiates them.\par
+\small\normalfont\hfill Jason Gray
+\end{quote}
+What could we possibly ask of a binary string with
+at most three ones that would require the full force
+of integer multiplication? We ask for a map onto
+these strings. Every string must have the same number
+of inputs. When two ones are present, count the
+inputs by which third marks they could stand beside.
+
+The answer is an exact quadratic equation for each
+component of the input system. A single orbit of
+isolated inputs can prescribe the difference between
+two products. We give a direct proof in both directions,
+including local rules, a bound sharp up to a constant
+on their least radius and a classification up to
+invertible changes of coordinates on both sides.
+
+A second construction, Theorem~\ref{ex:degreegap},
+removes the prescription on the distribution entirely.
+For every fixed $q\ge2$ a fixed binary target suffices
+for undecidability of a largest fibre of at most $q$.
+The result holds whether we demand coverage or allow
+the rule to miss points. The minimum possible bound
+in the reduction is always $q$ or $q+1$.
+
+The undecidability consequences use classical
+Diophantine representation. A stronger result about
+the number of conjugacy classes uses the single-fold
+theorem of OpenAI \cite{ex:single} as an external
+input. The present proof of the dynamical calculation
+is independent of that theorem and can be read
+without the general theory of countable sofic shifts.
+
+Theorem~\ref{ex:factorundec} settles the unrestricted
+factor problem at the same boundary. Even if every
+possible factor would be one-to-one except on a
+fixed finite list of orbits with two lifts each,
+existence is undecidable. Here one asks only for
+an onto map. The proof uses a hexagon read in both
+directions.
+
+In Theorem~\ref{ex:factorclasses}, using the cited
+single-fold theorem, the number of all factor maps
+up to conjugacy can be any lower semicomputable
+function of the parameter. Pre-injectivity has the
+same decision boundary as coverage. Theorems~\ref{ex:preundec}
+and~\ref{ex:myhillundec} apply the count in the reverse
+direction and prove that Myhill recognition is
+undecidable even when every injective or surjective
+self-map is invertible.
+\contentspage
+\input{sections/three.tex}
+\startrefs
+\input{refs/three-refs.tex}
+\finishrefs
+\end{document}

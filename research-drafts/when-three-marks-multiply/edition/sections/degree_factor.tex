@@ -1,0 +1,271 @@
+\section{Coverage alone}
+\label{ex:factorfour}
+
+Now withdraw even the bound on the number of lifts.
+Ask only whether some local rule covers the target.
+The price calculation survives. In fact coverage can
+force the sizes of \emph{all} fibres. It can do so
+even when the rule was allowed infinite fibres.
+
+\begin{theorem}[The factor problem at rank four]
+\label{ex:factorundec}
+There is a fixed binary countable sofic shift $Y$
+and a computable family of binary countable sofic
+shifts $X_t$, all of rank four, such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item the set of $t$ admitting a factor map
+ (an onto local rule) $X_t\to Y$ is computably
+ enumerable complete,
+ \item every factor map has a single lift over every
+ point outside a fixed finite list of nonperiodic
+ orbits, and exactly two lifts there.
+\end{enumerate}
+The list consists of orbits in the second derivative.
+All periodic points and all isolated points have
+a unique lift.
+\end{theorem}
+
+In fact one can prescribe \emph{any} computably
+enumerable set, using a target depending only on
+the set. The proof will also allow the collection
+of maps up to conjugacy to be counted. For this later
+use we first give a test on somewhat more general
+systems.
+
+\subsection{Two readings of the same cycle}
+
+Use a simple graph with comparisons in both directions
+as in Section~\ref{ex:degreequestion}, one blank per
+vertex on each side. There is no periodic padding.
+Each vertex has one or more input cycles, with
+\emph{different} letters at every position of every
+cycle. Allow single marks, successive pairs, successive
+triples and the blank, as in \eqref{ex:threemarkcycle}.
+Allow also the signed change $k_v$ among isolated
+triples from Section~\ref{ex:degreequestion}, using
+a designated cycle of length at least three whenever
+a change is required.
+
+At the same vertex on the output side, write a
+letter $W_i$ over each input index $i$. Read around
+these cycles in their forward direction. Allow all
+one-, two- and three-letter words thus read, at
+arbitrary positive distances. There are no changes
+to this list on the output side. Use different
+alphabets at different vertices. Require that every
+three-letter word occurs \emph{just once} among all
+the readings at its vertex. Shorter readings can
+repeat. Denote the total number of indices at a
+vertex by $n$.
+
+For a comparison of positions $i,j$ on different
+vertices use the single input bridge $P$ with
+possible words
+\[
+        P,\qquad e_i P,\qquad P e_j ,
+\]
+and the corresponding output bridge admitting
+$W_i$ on its left or $W_j$ on its right. As before
+both ordinary marks may never be present in a bridge
+word. Use a separate reverse bridge with the reversed
+tests. Give \emph{every} cycle position an incident
+comparison.
+
+We may require the underlying graph to be rigid.
+To do this after making all comparisons, grow
+three disjoint pendant paths from each original
+vertex, with all their lengths distinct throughout.
+Original vertices are precisely those of degree at
+least three. The lengths identify them and the paths
+point by point. Use a cycle of length one at every
+new vertex with $k_v=0$ and one letter on each side.
+Choose any one position on the original vertex for
+its three incident comparisons with the paths. These
+extra conditions are satisfied by continuing its
+motion along the paths. Thus rigidity costs no
+restriction on the motions still to be chosen.
+
+\subsection{Why the two readings are forced}
+
+Suppose there is an onto rule of radius $R$.
+Each target background must be hit by a background.
+Indeed either periodic end of any lift maps to it.
+The finite sets of backgrounds have the same size.
+Thus they are permuted. The two ends of a bridge
+show that the permutation preserves adjacency,
+so it is an automorphism and is the identity.
+
+Above a triple with both distances very large,
+there must be a different input mark near each
+output mark. A window of blank produces blank and
+an input bridge has different ends. There are
+only three available input marks. By taking both
+distances large enough we exclude all exceptional
+triples and obtain three independently acting
+single marks. For each of the $n$ output words we
+therefore need one of the $n$ consecutive triples
+of input indices, its marks acting separately and
+each producing exactly one output letter. Each
+index triple can give at most one such word.
+All are used. In particular every ordinary single
+mark produces just one letter, with some integral
+displacement $s_i$ to the right.
+
+The single bridge has to produce the corresponding
+single bridge, since its ends are distinct and it
+can still have an ordinary letter beside it at a
+distance. Testing its two possible neighbours at
+a distance fixes both their output letters. This
+forces $e_i\mapsto W_i$ on all the single marks,
+without any requirement on names in the problem
+being decided.
+
+At the ends of an edge all the output pairs through
+distance $A$ must be hit by input pairs. For large
+$A$ there are at most
+\[
+                       2A+s_i-s_j
+\]
+available, by the count leading to
+\eqref{ex:motionlink} with one bridge. A short
+pair sent to a single bridge would count for
+one less. Thus $s_i\ge s_j$ and the reverse test
+forces $s_i=s_j$. All bridge pairs are consequently
+covered exactly once and none can be lost to a
+single bridge. Conversely equal motions again
+allow the rule of common translation.
+
+\subsection{How one more mark determines the fibres}
+
+Let $w$ be a two-letter output word occurring
+$m_w$ times on the cycles at this vertex. Write
+$L_w,R_w$ for the sets of letters immediately
+before and after these occurrences. Both sets
+have size $m_w$, by uniqueness of three-letter
+words. An input pair starting at $i$ has its
+own two outside letters
+\[
+                   \ell_i=W_{i-1},\qquad r_i=W_{i+2}.
+ \tag{TM15}\label{ex:neighbours}
+\]
+Every input pair maps to at most two marks.
+Adjoin a sufficiently distant right neighbour to
+see this, using the known action on single marks.
+
+Fix any positive distance $h$ at $w$, however
+small. To supply a third letter arbitrarily far on
+the right we need an input \emph{pair} mapping to
+$w$ at $h$ and a separate mark supplying that
+letter. To see this, separate the last letter by
+a gap larger than $h$, the exceptional spans and
+the window margins together. There must be input
+marks near both groups. A single at the first group
+could give only one letter. More formally one can
+pass to a sequence with last gap tending to infinity,
+split the at most three input marks at an escaping
+gap between the groups and apply locality on the two
+sides. This forces two marks on the left and one
+on the right. A given pair orbit can supply only
+one such right letter, namely $r_i$. Thus at least
+$m_w$ input pair orbits are needed. The same test
+on the left needs all of $L_w$.
+
+Sum these lower bounds through a large $A$ over all
+$w$. They require $nA$ pair orbits. The entire
+supply, even counting short pairs which might have
+lost a mark, is
+\[
+              \sum_i(A+d_i)=nA,\qquad d_i=s_i-s_{i+1}.
+\]
+Indeed at large input distances $t$ the output
+distance is $t-d_i$. Hence every input pair goes
+to a pair. For each $w,h$ there are \emph{exactly}
+$m_w$ lifts by pairs. Their indices give a matching
+between $L_w$ and $R_w$, with each letter on each
+side used once. Each listed index $i$ occurs once
+at most for this $w,h$, by the right test alone.
+
+Write $g_i(h)$ for the total number of appearances
+of $i$ at $h$ across all the matchings, and call the
+list putting $i$ at $W_iW_{i+1}$ for all $i$ the
+ordinary list. Then
+\[
+       \sum_i g_i(h)=n,\qquad
+       \sum_{h\ge1}\bigl(g_i(h)-1\bigr)=d_i.
+ \tag{TM16}\label{ex:factorrows}
+\]
+The lists are ordinary eventually. This follows
+from the action on distant marks and bounded span
+on a finite set of short pairs.
+
+\subsection{A test with a converse}
+
+With these counts define
+\[
+                 Q_v=\sum_{i\text{ at }v}
+                              s_i(s_{i+2}-s_{i+1}).
+\]
+The summands use the successors on the respective
+cycles. On the square of output triple distances
+through $A$, there are $nA^2$ orbits to be covered.
+The number of input triples available to do this
+for large $A$ is at most
+\[
+                           nA^2-Q_v+k_v.
+ \tag{TM17}\label{ex:factorbox}
+\]
+Indeed \eqref{ex:twostrips} still holds on long
+gaps and \eqref{ex:factorrows} gives exactly the
+last step of \eqref{ex:sumerrors}. In the bounded
+rectangle we count every input triple as available,
+even if the rule were to discard a mark. Thus
+\[
+                               Q_v\le k_v.
+ \tag{TM18}\label{ex:factordemand}
+\]
+In case of equality every triple goes to a triple
+and every output triple has precisely one lift.
+This follows by exhaustion at every sufficiently
+large $A$.
+
+Conversely suppose the motions agree on comparisons,
+we have lists of matchings satisfying
+\eqref{ex:factorrows}, ordinary eventually, and
+\eqref{ex:factordemand} holds. For each $i$ list
+in order of $h$ its assigned places $(w,h)$,
+breaking ties arbitrarily. Map the $t$th input
+pair of this type to the $t$th place, displacing
+its first mark by $s_i$. Its new distance $H_i(t)$
+is eventually $t-d_i$. Thus this rule agrees on
+long gaps with the individual motions of its two
+marks.
+
+Use the tentative distances \eqref{ex:twostrips}
+with $\alpha=0$ and displace the first mark by
+$s_i$ on ordinary triples. Outside a sufficiently
+large square the letters are prescribed as follows.
+\begin{itemize}
+ \item For a large last output distance, read the
+ assigned first pair and append $r_i$. At each first
+ pair and distance the matching gives exactly one
+ choice per right letter, then exactly one large
+ last input distance by the eventual formula.
+ \item For a large first output distance, read the
+ assigned last pair with its specified preceding
+ letter. The matching now works on the left. The
+ first input distance is large and unique, with
+ $\delta_i=0$.
+\end{itemize}
+The prescriptions agree in the common corner. Take
+the square large enough that these statements apply
+outside it, that any nonpositive tentative distance
+is in the residual calculation, and that deletions
+only affect that calculation. Exactly
+\eqref{ex:factorbox} input orbits remain, by the
+same subtraction as in Section~\ref{ex:threesquare}.
+Use them to cover the finite square. They can be
+mixed freely since they have the same two ends.
+This is a local rule by separation at any sufficiently
+long input gap, and finite span in the remaining
+cases. We have proved necessity and sufficiency.
+

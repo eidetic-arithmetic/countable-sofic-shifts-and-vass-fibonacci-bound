@@ -1,0 +1,205 @@
+\section{A bridge compares two motions}
+\label{ex:degreelinks}
+
+Let a rule satisfy only the upper bound $q$.
+A disturbance cannot go to a periodic point, since
+its translates would give infinitely many lifts of
+the same point. The ends of a disturbance map to
+the ends of its image. Moreover a successful distant
+list of disturbances maps to a successful list of
+the same length. Simply separate the entries far
+enough that the local windows act independently.
+None can disappear.
+
+\subsection{How the single marks are forced}
+
+Every ordinary single mark can be accompanied by
+two further disturbances. Thus it must go to an
+ordinary single mark. The two ends of its background
+go to one target vertex. On each source cycle,
+successive letters must go to successive letters
+on the target four-cycle, by the test of a distant
+pair. Thus the index map on that cycle is reduction
+modulo four followed by a rotation. Write $s_a$ for
+the signed displacement of the single mark $a$,
+relative to its assigned output letter.
+
+Over each of the four single-mark types the vertex
+now uses exactly $q$ orbits of lifts. A whole orbit
+of a nonperiodic point maps bijectively onto its
+image orbit, by equivariance and absence of periods.
+Consequently two distinct vertices cannot go to
+the same target vertex. The vertex assignment is a
+permutation. It preserves directed edges by the two
+ends of a bridge, hence permutes them. This argument
+does not assume that the vertices have names visible
+to a comparison of the two systems.
+
+A single bridge must map to the single bridge on the
+image edge. It admits a further disturbance, has
+distinct ends and is the only such type there.
+This saturates the $q$ positions over that bridge.
+The two possible words of length two on the edge
+must therefore map into the two possible such words
+on its image edge. At large separation the word
+with the ordinary mark first maps to the word with
+the ordinary mark first, and likewise in the other
+order. In particular the prescribed output neighbours
+are consistent with whatever rotations the rule used.
+
+Write $r_i$ for the displacement of $P_i$. Count
+the input orbits going to the two output words
+with distances through a large $A$. For $aP_i$
+the eventual change of distance is $r_i-s_a$,
+and for $P_i b$ it is $s_b-r_i$. At all sufficiently
+large $A$ the total number of input orbits in this
+count is
+\[
+            \sum_{i=1}^q(2A+s_a-r_i+r_i-s_b)
+                     =2q A+q(s_a-s_b).
+\]
+Short pairs can change their order of types. They
+are all counted once for large $A$, so this cannot
+change the formula. The capacity is $2q A$, hence
+$s_a\le s_b$. The reverse edge gives the other
+inequality. We have forced
+\[
+                             s_a=s_b.
+ \tag{TM11}\label{ex:motionlink}
+\]
+The motion of the comparing instrument has cancelled
+out. Conversely, for the natural assignment of vertices
+and the unrotated reduction of indices, two equal
+displacements always allow these bridges. Translate
+each bridge and its possible pairs by this common
+amount and forget the bridge index.
+
+\subsection{The two lifts of an index}
+
+An ordinary pair admits a third mark. It therefore
+maps to an ordinary pair, since all positions over
+single marks are occupied. A pair starting with
+index $i$ must have output starting with the image
+index of $i$ even for a short gap. Place a further
+distant mark to its right and test the prescribed
+successor in the target triple. Finite deletions
+leave this test unchanged.
+
+For each cycle define $d_i=s_i-s_{i+1}$ and let
+$g_i(h)$ count lifts by pairs of that initial index
+over their assigned output type at distance $h$.
+Use the cycle's own indices. By the same counting
+as in \eqref{ex:threeshifts},
+\[
+                         \sum_{h\le A}g_i(h)=A+d_i
+\]
+for sufficiently large $A$. At a fixed initial
+output index sum over its $q$ corresponding input
+indices. The sum of the $d_i$ there must be
+nonpositive by the upper bound. Adding over all
+four output indices gives zero since the differences
+telescope around each cycle. Hence each sum is zero.
+All output pairs have their full $q$ lifts already
+from ordinary pairs. Indeed the sum through $A$
+exhausts the bound for arbitrarily large $A$.
+
+In the construction below, at vertices where we use
+the calculation, all four marks on each additional
+cycle will be tied to one common displacement by
+\eqref{ex:motionlink}. Their differences are then
+zero, irrespective of their rotations. Thus on the
+main cycle
+\[
+                d_i+d_{i+4}=0 \quad(0\le i<4),
+       \qquad s_i+s_{i+4}\ \text{is independent of }i.
+ \tag{TM12}\label{ex:opposites}
+\]
+In fact at each distance the single pair type in
+each of those additional cycles need not have
+exactly one lift. It is the joint count over the
+cycles that is fixed.
+
+\subsection{The square with several initial letters}
+
+The ordinary triples, including the added ones,
+can now only map to ordinary triples at the image
+vertex. Repeat the count through a large square in
+Section~\ref{ex:threesquare}, summing over the four
+possible initial letters of the target. There are
+two points to check in making this use of the count.
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item The strip calculation depends only on
+ positions. On a long gap the target letters are
+ correct by the rotations on each cycle. The total
+ $\sum_i g_i(h)=4q$ over all cycles at this vertex
+ suffices for \eqref{ex:sumerrors}, since this time
+ we sum that identity over the cycles before its
+ last line.
+ \item A deleted triple contributes minus one in the
+ bounded rectangle. In that rectangle every surviving
+ input is counted for large $A$ and every added one
+ contributes plus one.
+\end{enumerate}
+Thus the number of actual input orbits over the square
+is $4q A^2+k_v-\sum Q$, with one expression
+\eqref{ex:threebilin} per cycle using its actual
+motions. The additional cycles with a common motion
+contribute zero. We have proved the necessary condition
+on the main cycle
+\[
+               Q(s)=\sum_{i\bmod8}s_i(s_{i+2}-s_{i+1})
+                                         \ \ge\ k_v .
+ \tag{TM13}\label{ex:motionineq}
+\]
+If all fibres have exactly $q$ members this is
+an equality.
+
+Conversely suppose we have assigned integral motions
+with equality in \eqref{ex:motionineq}, with
+\eqref{ex:opposites} at every vertex and
+\eqref{ex:motionlink} on every link. Give each
+additional cycle one common motion. Use the identity
+vertex assignment and reduction without rotation.
+The following constructs a rule with all fibres of
+size $q$.
+
+For opposite main indices $i,i+4$ choose pair counts
+$g_i,g_{i+4}$ adding to two at each distance, eventually
+both one, with total changes $d_i,-d_i$. For instance
+give the side with positive change both copies at
+$|d_i|$ distances and the other side none there.
+Use one copy per distance for the additional cycles.
+Construct each $H_i$ by the ordered list as before,
+and displace the first letter of a pair by $s_i$.
+This gives the required $q$ preimages of every pair.
+
+For the ordinary triples use the two strip rules
+\eqref{ex:twostrips} with $\alpha_i=0$ and with
+the output letters given in consecutive order starting
+at the reduction of $i$. Keep the rules outside a
+sufficiently large square. For a large first output
+distance each input index gives exactly one first
+distance, with $\delta_i=0$. Over a fixed starting
+index in the target, the possible next input indices
+thus count exactly the $q$ lifts at the next distance.
+For a large second output distance each lift of the
+first pair gives just one choice of the second input
+distance, again giving $q$. Take the square large
+enough also to include the tentative positions of
+all deleted triples in the remaining domain, allowing
+nonpositive tentative second distances there as in
+Section~\ref{ex:threesquare}.
+
+The remaining count, including the signed adjustment
+$k_v$, is exactly $4q A^2$ by the square calculation.
+Assign the remaining input orbits to $q$ copies of
+each of the four output types throughout this square.
+They may be mixed freely since they have the same
+periodic ends and no further companion. The bounded
+rectangle demands only a finite window. On sufficiently
+long gaps the rule uses the separate motions, so it
+is local as before. The bridges use the common motion
+on their two sides. Send the $q$ periodic inputs
+at each vertex to its background. This proves the
+sufficiency assertion.
+

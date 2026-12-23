@@ -1,0 +1,324 @@
+\section{Returning to the same ends}
+\label{ex:prefour}
+
+In the coverage test the last mark could demand
+a supply of input pairs. Can one make it prohibit
+an excess instead? Two strings are \emph{homoclinic}
+if they agree outside some finite interval. A rule
+is \emph{pre-injective} if it is injective on each
+homoclinic class. For strings eventually constant
+in both directions this says that a collision is
+forbidden precisely when both input ends agree.
+The ends are ordered.
+
+\begin{theorem}[Pre-injectivity at rank four]
+\label{ex:preundec}
+At a fixed binary countable sofic target, existence
+of a pre-injective rule from a binary countable sofic
+source is computably enumerable complete, already
+with both systems of rank four. In the reduction
+every pre-injective rule is onto.
+\end{theorem}
+
+We will first prescribe the action on backgrounds,
+and then force it. The arithmetic uses only the
+hexagons of Section~\ref{ex:hexagon}, without
+\eqref{ex:switchcycle} or the single-fold theorem.
+
+\subsection{Three backgrounds suffice to separate two readings}
+
+Retain the vertices of the integer calculation
+and the one-letter references. We will remake the
+comparisons after specifying the ordinary words.
+The output backgrounds at a vertex $v$ are now
+\[
+                         (v,r),\qquad r\in\mathbb Z/6.
+\]
+A single ordinary mark goes from $(v,r)$ to
+$(v,r+1)$. That is, it has the former constant
+background to its left and the latter to its right.
+It carries its stage $r$ as well as its letter.
+Successive marks, at any positive distances, have
+matching intermediate backgrounds. Allow the same
+readings of length at most three as before. A
+one-letter vertex allows just its one reading at
+each length and starting stage.
+
+In the input replace a background $(v,r)$ by
+three backgrounds
+\[
+                    (v,r,p),\qquad p\in\mathbb Z/3.
+\]
+Use distinct input letters at each starting
+background and each index of each cycle. The step
+on the plus and minus readings respectively is
+\[
+ \begin{array}{c|c|c}
+      &\text{start}&\text{finish}\\ \hline
+   i^+&(v,r,p)&(v,r+1,p)\\
+   i^-&(v,r,p)&(v,r+1,p+1).
+ \end{array}
+ \tag{TM28}\label{ex:threesheets}
+\]
+A one-letter vertex uses the plus convention.
+Follow the input cycles as before, with matching
+intermediate backgrounds. We prescribe for now
+the map $\pi(v,r,p)=(v,r)$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.8cm,y=.84cm,
+ every node/.style={font=\small}]
+ \foreach \s in {0,1,2,3}{
+    \foreach \p in {0,1,2}{
+       \fill[edgegray] (\s,-\p) circle(1.5pt);
+    }
+ }
+ \foreach \s/\u in {0/1,1/2,2/3}{
+   \draw[->,tide,very thick,shorten >=2pt,shorten <=2pt]
+     (\s,0) -- (\u,0);
+ }
+ \foreach \s/\p/\u/\q in {0/0/1/1,1/1/2/2,2/2/3/0}{
+   \draw[->,umber,very thick,shorten >=2pt,shorten <=2pt]
+        (\s,-\p) -- (\u,-\q);
+ }
+ \foreach \s/\lab in {0/r,1/r+1,2/r+2,3/r+3}{
+   \node at (\s,.55) {$\lab$};
+ }
+ \node[anchor=east] at (-.16,0) {$p$};
+ \node[anchor=east] at (-.16,-1) {$p+1$};
+ \node[anchor=east] at (-.16,-2) {$p+2$};
+ \node[text=tide,anchor=west] at (3.15,0) {same end};
+ \node[text=umber,anchor=west] at (3.15,-1.42) {different};
+ \node[text=umber,anchor=west] at (3.15,-1.97) {middle ends};
+\end{tikzpicture}
+\end{center}
+
+At a fixed start the two lifts of a single
+letter may now coincide on output because they
+have different input ends. After three steps
+\emph{all} the choices at this start, on every
+cycle, have common input ends. Thus the freedom
+to merge single letters has disappeared on triples.
+The same act which permits a merger supplies
+the test that distinguishes the full readings.
+
+Make the signed change $k_v$ to the input triples
+\emph{at every start} $(v,r,p)$, using the common
+ends $(v,r,p),(v,r+3,p)$. Delete the specified
+finite number of ordinary triple orbits or add
+the specified number on three fresh marks with
+the plus steps, using the usual enumeration of
+distance pairs. These new marks occur only in those
+complete exceptional words. The stage difference,
+among ordinary backgrounds at the same vertex,
+determines the length of every disturbance.
+All presentations are effective by the same path
+construction as before.
+
+\subsection{Comparisons with different ends}
+
+We need all occurrences of each assigned position,
+across the stages and the three starts at each stage,
+to have a common displacement. We need it also to
+be the value of the designated reference.
+At each reference use as representative its single
+mark with $r=p=0$. Compare \emph{each} assigned
+single mark at its specified input start to the
+representative, through a new one-letter intermediate
+vertex for each such connection. Use the representative
+there on both links. The vertices involved in one
+link are distinct and no two links join the same
+unordered pair of vertices. Use no other bridges
+in this construction.
+
+Specifically compare $a:P\to Q$ to $b:R\to S$
+by a bridge $B:Q\to R$ admitting just the words
+$B,aB,Bb$ with arbitrary gaps as before.
+For the reverse direction use $B':S\to P$ admitting
+$B',bB',B'a$. Use the same construction on output
+with the projected ends and the specified readings
+of $a,b$. The three words for $B$ now have
+\emph{three different ordered pairs of projected
+ends}
+\[
+                 (\pi Q,\pi R),\quad
+                 (\pi P,\pi R),\quad
+                 (\pi Q,\pi S).
+\]
+They are the only types with those ends. The
+reverse words use the other direction between
+the two vertices.
+
+For any rule covering $\pi$ on backgrounds,
+the ordinary single marks, pairs and triples
+have to map to words of the corresponding lengths
+by the stages. The bridge and the two kinds of
+bridge pairs must each map to the indicated type.
+Distant comparisons therefore force every assigned
+single mark to its specified output letter.
+If the rule is pre-injective, counting the two
+families of pairs separately through large distances
+gives
+\[
+             s_a\le s_B\le s_b.
+\]
+For example $A+s_a-s_B$ input orbits must fit
+in $A$ places with the same ends. The reverse
+direction yields equality throughout. The comparisons
+impose exactly the desired constraints, and their
+pair orbits are covered without omission. Conversely
+use the common translation on each link.
+
+\subsection{The square with the inequality reversed}
+
+Consider an equation vertex and fix a start
+$D=(v,r,p)$. At this start every index $i$ has
+the assigned motion $s_i$ independent of $r,p$.
+Any input pair of index $i$, even at a short
+distance, must use an output pair having its two
+outside letters \eqref{ex:neighbours}. Indeed it
+can be tested by distant marks on either side,
+using the appropriate preceding or following
+start. Each output pair in a hexagon occurs only
+once and specifies its two outside letters.
+
+For a given output pair at any distance there
+is at most one lift by pairs at $D$. Two lifts
+might have different right ends. But both can
+be followed by the \emph{same output letter}
+at an arbitrarily distant specified place. Append
+the prescribed successor to each input pair,
+adjusting its position by its single motion.
+This gives two different input triples with the
+same ends and identical output, in violation of
+pre-injectivity. This is the essential use of
+the return after three steps.
+
+The total through distance $A$ at this start
+is $\sum_i(A+d_i)=nA$ for all large $A$, since
+the motions are independent of start. So each
+of the $n$ output pair types at every distance is
+filled once. This proves \eqref{ex:factorrows}
+and the hexagon relation \eqref{ex:hexrelation}
+at every start.
+
+In counting triples one precaution matters.
+The short pair at the \emph{right} of a triple
+uses the next start $D_i$ after index $i$.
+Its initial shift can depend on that start.
+In \eqref{ex:twostrips} we must write
+\[
+       h=H_{D,i}(t)+\alpha_{D_i,i+1}(u),\qquad
+       b=H_{D_i,i+1}(u)+\delta_{D,i}(t),
+\]
+where $i+1$ denotes the successor in the input
+cycle, including on a reversed cycle. The map
+$(D,i)\mapsto(D_i,i+1)$ permutes these pairs.
+Sum over \emph{all} starts before using
+\eqref{ex:sumerrors}. Then the $\alpha$ and
+$\delta$ sums combine just as before. There
+are eighteen starts at a vertex, and the resulting
+number above the large square is
+\[
+                       18(nA^2-Q_v+k_v).
+\]
+At each start all the triples have the same ends.
+At most $nA^2$ may lie above the square at that
+start. We obtain
+\[
+                              Q_v\ge k_v .
+ \tag{TM29}\label{ex:prequadratic}
+\]
+Both signs of each equation are still present,
+so the equations are forced exactly as before.
+
+Conversely take a solution and use the same
+motions and the same hexagon lists at every start.
+Construct the rules on the two strips as in
+Section~\ref{ex:factorfour}. Use the output stages
+beginning at the given stage. Each start has its
+own finite square with exactly the required number
+of inputs, since the lists are now independent of
+start. The common ends permit every reassignment
+within it. The one-letter reference and intermediate
+vertices use a common motion on the entire vertex
+equal to that of their representative. All choices
+agree across long gaps, including the intermediate
+output backgrounds. Thus these are local rules.
+On each fixed pair of input ends there are no
+collisions. For one mark the two possible lifts of
+a letter have different ends, for pairs and triples
+there is uniqueness at a given start, and the
+links use common translations. This proves
+pre-injectivity.
+
+
+Every successful rule over $\pi$ is onto these
+systems. At equation vertices the bounds for triples
+are attained after summation, hence at each start
+and on every sufficiently large square. At a
+one-letter vertex, counting the unique pair type
+at each start gives $s_D\le s_{D'}$ for its next
+start $D'$. These inequalities go around cycles.
+Thus they are equalities, all pairs are covered,
+and the same summation on triples with differences
+zero gives coverage. Singles, bridges and all
+backgrounds have already been accounted for.
+
+\subsection{Forcing the action on backgrounds}
+
+Use the directed relation on constant backgrounds
+which records existence of a disturbance with
+those two ends. It has no loops in the construction
+just made. A pre-injective map must preserve this
+relation. Indeed two different translates of a
+disturbance are homoclinic and cannot both be sent
+to the same constant point.
+
+Add on each side the same $K$ new backgrounds
+in a linear order. Between each two add just one
+single mark, from the lesser to the greater.
+It occurs only alone, with the indicated constant
+ends. Call these backgrounds anchors. On the output
+side give each old background $y$ a separate
+anchor $A_y$, connecting it to $y$ by marks in
+\emph{both} directions. On the input side connect
+each $x$ to $A_{\pi x}$ in both directions. These
+new marks too occur only alone.
+
+Choose $K$ larger than twice the total number of
+old backgrounds plus two. The anchors must go
+injectively to a set with every two vertices
+adjacent, since no target vertex has a loop.
+No such set of size $K$ can include an old
+vertex, which sees only one anchor. Thus they
+map to the anchors and their order fixes them
+pointwise. The two directions at $A_{\pi x}$
+then force $x$ to $\pi x$. No new disturbance
+between old vertices has been introduced.
+The extra marks are covered by the evident map,
+and over any given ordered pair of input ends
+they have one orbit only. Conversely all these
+orbits are forced onto the indicated ones.
+
+The comparison with binary systems in
+Section~\ref{ex:degreegates} preserves pre-injectivity
+in both directions. Automorphisms and their inverses
+preserve homoclinicity by finite windows. Homoclinic
+strings have the same phase, detected by $11$,
+and within that phase the condition is precisely
+homoclinicity on the base. The added single-mark
+orbits do not change the rank.
+
+Finally, for any proposed rule on sofic shifts
+a violation of pre-injectivity can be detected
+by two copies of the input graph synchronized on
+output. Require a path with an input disagreement
+which can be preceded and followed by infinite
+paths with agreement on input letters. These are
+finite reachability tests to and from cycles in
+the agreement graph. As usual use higher blocks
+for the windows. Thus existence is computably
+enumerable. This completes
+Theorem~\ref{ex:preundec}.
+

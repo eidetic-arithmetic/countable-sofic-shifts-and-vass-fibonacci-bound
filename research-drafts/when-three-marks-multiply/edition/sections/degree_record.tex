@@ -1,0 +1,263 @@
+\section{What the matchings determine}
+\label{ex:matchingrecord}
+
+Return to the general comparison graph of
+Section~\ref{ex:factorfour}, with a unique occurrence
+of each three-letter reading. The proof there still
+mentions the choice of a list at every distance.
+Can we find the least number of distances needed
+by a single calculation? And which part of such
+a list describes a different means of accomplishing
+the purpose?
+
+\subsection{The integer calculation}
+
+At one vertex let $w_i=W_iW_{i+1}$ and let
+$I_w=\{i:w_i=w\}$. For each $w$ take a bipartite
+graph on $L_w,R_w$. For every index $i$ whose
+outside letters $\ell_i,r_i$ lie in these respective
+sets draw an edge from $\ell_i$ to $r_i$ labelled
+$i$. Keep parallel edges. The set $I_w$ is a
+distinguished perfect matching. An index can occur
+in several graphs, just once in each.
+
+Give edge $i$ of graph $w$ an integral change $z_{wi}$,
+taking the change zero at missing edges. Use the
+following equations and inequalities:
+\[
+\begin{array}{rl}
+  z_{wi}\ge0& (w\ne w_i),\\
+  \displaystyle\sum_{i:\ell_i=a} z_{wi}=0
+       & (a\in L_w),\\
+  \displaystyle\sum_{i:r_i=b} z_{wi}=0
+       & (b\in R_w),\\
+  \displaystyle\sum_w z_{wi}=d_i&(\text{all }i).
+\end{array}
+ \tag{TM21}\label{ex:netmatches}
+\]
+Here $s$ is a proposed vector of motions respecting
+the comparisons, and $d_i=s_i-s_{i+1}$. In particular
+a positive change in the use of an index in one
+graph need not mean a positive change in its total
+use.
+
+\begin{theorem}[Price in distances]\label{ex:matchingprice}
+A factor with motions $s$ exists precisely when
+$Q_v\le k_v$ at all vertices and
+\eqref{ex:netmatches} is feasible. The fewest
+distances at which the list of matchings differs
+from the ordinary one, taking all vertices together,
+is
+\[
+                   B(s)=\min_z\ \max_i\,(-z_{w_i i}) .
+ \tag{TM22}\label{ex:minimumdays}
+\]
+They can be the first $B(s)$ distances.
+
+Call a factor \emph{tight} if $Q_v=k_v$ at all
+vertices. For such factors with fixed $s$ the least
+window radius in these coordinates lies between
+\[
+        \max\{\|s\|_\infty,B(s)/4\}
+        \quad\text{and}\quad
+                   C\bigl(\|s\|_\infty+B(s)\bigr),
+\]
+where $C$ depends only on the fixed cycles and graph.
+\end{theorem}
+\begin{proof}
+Sum the changes from ordinary at every distance.
+Perfect matching gives the two zero sums.
+Equation \eqref{ex:factorrows} gives the last
+sum. Each ordinary edge can be lost only once
+at a given distance, so at least $-z_{w_i i}$
+distances are needed. The ordinary changes are
+nonpositive by the equation at their left ends.
+
+Conversely put $B=\max_i(-z_{w_i i})$ and add
+$B$ copies of $I_w$ to $z$ in each graph. We
+get nonnegative multiplicities and a $B$-regular
+bipartite multigraph. Use the classical bipartite
+edge-colouring theorem of K\"onig. Equivalently,
+when $B>0$ a set of $a$ left vertices sends
+$Ba$ edges to at least $a$ right vertices. Hall's
+theorem gives a perfect matching, which we can
+remove and repeat. Put one matching at each
+distance through $B$ independently for each graph,
+then use $I_w$. This includes $B=0$. The factor
+test now gives the first two conclusions.
+
+A radius $R$ allows only single motions of size
+at most $R$. At output distances greater than
+$4R$ all pair actions are the separate single
+actions and all matchings are ordinary. Conversely
+write $D=\|s\|_\infty+B(s)$. At $D=0$ in the
+tight case the letter projection itself works.
+Otherwise the ordered assignment in
+Section~\ref{ex:factorfour} has
+$H_i(t)=t-d_i$ for $t>B(s)+d_i$. For smaller $t$
+it has $1\le H_i(t)\le B(s)$ and
+$|\delta_i(t)|\le6D$. The changed triples have
+both distances at most $1+\sqrt{|k_v|}$, which
+is at most $(1+\sqrt{2n})D$ by tightness and the
+formula for $Q_v$. A square of side
+$(20+2n)D$ therefore suffices at this vertex.
+The residual input distances are at most its
+side plus $8D$. Across any longer gap the rule
+acts independently. The group-of-marks window
+argument in Section~\ref{ex:threesquare} gives
+the claimed bound. On bridges we take the common
+translation.
+\end{proof}
+
+Thus the positions of the exceptional distances
+have dropped out of the minimum. The incidence
+calculation alone gives their least number. Even
+here, a list which minimizes their number may
+describe a different factor from the one with
+which we began.
+
+\subsection{The complete distinction between tight factors}
+
+Let $\mathcal D$ be the set of connected components
+when each \emph{input cycle} is a node and each
+comparison joins its two cycles. Two cycles on
+one background need not be connected. Denote the
+component of $i$ by $D_i$. Given a tight factor,
+record the following.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item Record $s$ modulo the integral vectors of
+ the form
+ \[
+                        a_{D_i}+b_{W_i}.
+ \tag{TM23}\label{ex:pairinvariant}
+ \]
+ Output letters here include their vertex names.
+ \item Over each pair orbit collect the set $S$
+ of indices of its lifts. Call $S$ ordinary
+ if it equals $I_w$ for \emph{some} $w$.
+ For each nonordinary $S$, record the total
+ number $x_S$ of pair orbits using it.
+\end{enumerate}
+Only finitely many nonordinary sets can occur,
+and all their counts are finite. The second record
+does not name the output pair where a set was used.
+Even a matching which differs from the distinguished
+one in its own graph can be ordinary in this test.
+
+\begin{theorem}[Complete record of a tight factor]
+\label{ex:tightrecord}
+Two tight factors on these systems are conjugate
+if and only if their two records agree.
+\end{theorem}
+\begin{proof}
+Apply Section~\ref{ex:factorfour} to an input
+automorphism with the input letters themselves
+as output reading, taking account of the identical
+finite triple changes on both sides. Equivalently,
+use rigidity to fix the backgrounds and the
+comparisons to fix all ordinary single types.
+A distant third letter on the right then fixes
+each input pair type, since it has just one
+predecessor pair. Each type is mapped bijectively
+on its orbits, so $d_i=0$ by counting long
+distances. The motions are thus constant on each
+cycle and agree across comparisons. Conversely
+arbitrary constants per $D$ can be realized.
+Translate each cycle's words, including its
+exceptional triples, by the specified constant.
+Use the same translation for all bridge words on
+a comparison. This is local since the translations
+agree whenever the marks can act together, and
+the inverse uses the opposite constants.
+
+On the output side an automorphism also fixes
+all single types. The ends recognize the backgrounds
+and the bridges, and the possibility of further
+companions distinguishes singles from pairs and
+triples. The comparisons specify every ordinary
+single letter. Thus a conjugacy implies
+\eqref{ex:pairinvariant} for the difference of
+the two vectors and preserves the input sets over
+the pair orbits, up to permuting those orbits.
+This proves necessity.
+
+Let $f,g$ have the same records. Precompose by
+an input automorphism as above so
+$s_i^f-s_i^g=b_{W_i}$. Their kernels already
+agree on single marks. For $w=ab$ put
+$D_w^*=b_a-b_b$. Thus
+$d_i^f-d_i^g=D_w^*$ for $i\in I_w$.
+
+For a set $S$ let $\eta_f(S)$ count its total
+signed change from ordinary, summing at each
+distance over \emph{all} output pair words before
+adding the distances. This is a finite sum of
+changes. For nonordinary $S$ it is just $x_S$.
+By \eqref{ex:factorrows},
+\[
+              \sum_{S\ni i}\eta_f(S)=d_i^f,\qquad
+      \eta_f(I_w)-\eta_g(I_w)=D_w^* .
+ \tag{TM24}\label{ex:histchange}
+\]
+The second equality follows by subtraction since
+only one ordinary set contains a given $i$.
+
+Match all pair orbits of the two outputs with
+the same set of input indices. For nonordinary
+sets use equality of the finite counts. For $I_w$
+match all sufficiently large distances $h$ at $w$
+for $f$ to $h+D_w^*$ at $w$ for $g$. The number
+of remaining orbits with set $I_w$, through a
+large cutoff $A$ on the first side, is
+$A+\eta_f(I_w)$. Through $A+D_w^*$ on the other
+it is the same, by \eqref{ex:histchange}. Thus
+the matching can be completed.
+
+Over matched pairs correspond the lifts with the
+same input index, equivariantly by translation.
+At long distances the two lifts of a given index
+have identical input distance since
+$h+d_i^f=h+D_w^*+d_i^g$. Choose the correspondence
+of positions on these orbits to make all such
+input lifts identical. This is possible simultaneously
+for the indices in $I_w$, since their first motions
+differ by the same $b_a$. This procedure gives,
+within each input pair type, a permutation of
+distances with a shift on each orbit, equal to the
+identity on sufficiently long pairs.
+
+Any such prescription extends to an input
+automorphism fixing ordinary single marks and
+the entire bridge systems. For the proof put
+$s_i=d_i=0$ in the square calculation. Use the
+prescribed shifts as $P_i(t)$ and the permutations
+as $H_i(t)$. On long gaps apply the two separate
+rules. Outside a sufficiently large output square
+each triple has just one lift, since the short
+side is a bijection within type and the long side
+uses a translation. In \eqref{ex:sumerrors} we
+have $\sum_i g_i(h)=n$ and all $d_i$ vanish. Thus
+the remaining numbers on both sides are $nA^2+k_v$,
+including the same signed change to triples.
+Fill bijectively at common ends. This gives a
+continuous bijection by the same separation on
+long gaps, and hence an automorphism.
+
+Call this automorphism $u$, matching $f$-lifts
+to $g$-lifts. Tightness ensures there are no other
+identifications. Therefore $\ker f=\ker(gu)$
+on the actual strings. Both maps are onto. Thus
+$f(z)\mapsto gu(z)$ is a bijection on the target
+and is continuous since $f$ is a quotient map
+from a compact space to a Hausdorff space. It
+commutes with translation and hence is an
+automorphism, as required.
+\end{proof}
+
+The vectors $b$ in \eqref{ex:pairinvariant}
+were deliberately unrestricted. There is no
+assumption that an arbitrary motion of the output
+letters extends to an automorphism. When the
+two actual maps have equal records, the quotient
+construction supplies just the extension needed.
+

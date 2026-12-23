@@ -1,0 +1,119 @@
+\section{What survives all changes of coordinates?}
+\label{ex:threetransport}
+
+We still have to prove that $x$ counts the maps up
+to conjugacy. There could have been additional
+freedoms in the way we filled the square, or a
+coordinate change could identify two different
+vectors. Both issues can be settled directly.
+
+\subsection{Recognizing a column again}
+
+The periodic points which are not isolated name
+the components on the input side. The component
+of a disturbance is identified by its periodic
+ends. In each component the single marks and the
+pairs are distinguished from triples and from one
+another by the successive derivatives. The number
+of single-mark orbits is $m$, distinguishing the
+components since the lengths were chosen different.
+An input automorphism therefore preserves each
+component and permutes its single-mark orbits.
+
+With that permutation it must preserve the directed
+cycle of allowed mark pairs. Place the marks at
+arbitrarily large separation and use locality in
+both directions. Furthermore it takes \emph{all}
+pairs of type $e_i e_{i+1}$ to the corresponding
+pair type under this permutation. To see this even
+at a short distance, place an additional distant
+mark on the left. The only possible type is
+$e_{i-1}$. This test, together with the action on
+single marks, identifies the index of the pair.
+Thus the ordinary profile stays ordinary, and a
+nonordinary profile is detected in each component
+where it differs from it. The private components
+identify which column it is. On the output side a
+conjugacy permutes the pair orbits. This proves the
+invariance of every $x_j$.
+
+\subsection{Matching the maps}
+
+Let $f,g$ have the same counts. A permutation $\pi$
+of positive distances, fixing all but finitely many,
+matches their profiles distance by distance. Such a
+permutation is induced by an automorphism of $Y$
+fixing the single marks. Keep the first mark of a
+pair in place and change its distance by $\pi$. On
+triples keep the two outer positions fixed. Choose
+$B$ so the support of $\pi$ lies in $[1,B]$. For
+total span greater than $2B$, change the short
+distance by $\pi$ if one of the two distances is
+at most $B$. Otherwise do nothing. On smaller spans
+do nothing. On each fixed long span these are two
+disjoint permutations of the possible middle positions.
+The rule and its inverse are local. At a long gap
+the two sides act independently, and all other cases
+have bounded span. Postcompose $f$ so its pair
+profiles now agree with those of $g$.
+
+Make a change $h$ on inputs so that $gh=f$ for the
+adjusted $f$. Fix all periodic points. Match single
+marks of the same type over each output, and likewise
+match the two-mark lifts of each type over each output
+pair, extending any bijections on representatives
+by translation. This is a conjugacy on the lower
+subsystem with at most two marks. Indeed over a
+sufficiently long pair there is exactly one lift
+of each type in either system, given by the two
+single-mark displacements. There the matching already
+acts independently on the two sides.
+
+Over any output triple with a sufficiently long
+gap, match by these lower rules on either side.
+Here are details ensuring that this matches
+\emph{every} lift bijectively. Deep inside a long
+blank output interval each input is blank on its own
+background, up to a bounded loss at the ends. Otherwise
+translating a nonblank input position to the centre
+and taking a limit gives a disturbance over blank.
+This contradicts (a). Split in such a gap, with
+room for both rules and the lower conjugacy and
+inverse. A lift splits into a lift of a single mark
+and one of a pair, since these are the required
+fibre types. Conversely such lifts join if and only
+if their three letters are consecutive in the indicated
+cycle, once the gap is long enough to exclude the
+exceptional triples. Each half alone has the required
+long blank margin by the same compactness argument on
+a half line. Matching within types preserves this
+condition in both directions. Thus the lower rules
+extended to the two sides give the asserted bijection.
+If both gaps are long, either split just uses the
+three single-mark rules.
+
+Only finitely many output orbits remain. Their lifts
+can be matched arbitrarily within each component
+because the numbers are equal there. These are
+isolated orbits. The matching is continuous also
+on approach to the lower subsystem. For escaping
+triple orbits a gap tends to infinity along a
+subsequence, and the matching then uses the same
+bounded windows as on the lower subsystem. Indeed
+bounded output gaps would leave only finitely many
+input orbits by finite fibres. Translates of any
+one exceptional orbit have only the indicated periodic
+ends as further limits. Equivalently, extend the
+lower local tables arbitrarily and use them at all
+positions on the sufficiently separated triples.
+All corrections involve finitely many isolated
+orbits and respect their ends. This proves continuity
+and gives a conjugacy by compactness. It completes
+Theorem~\ref{ex:thoned}.
+
+The matching has deliberately left all the individual
+decisions inside a finite square free. A record which
+retained those decisions as independent parameters
+would give the wrong count of ways of constituting
+the map.
+

@@ -1,0 +1,6 @@
+2 x 3: isolated extra orbits: 6 constant degree: 24
+Forward square count: 42336 individual lifts checked including strips: 51936
+Signed products: (2, 3, 2, 3) degree 75 extra counts [0, 1]
+Signed products: (3, 4, 2, 5) degree 75 extra counts [2, 1]
+Signed products: (1, 4, 1, 3) degree 75 extra counts [1, 9]
+Large product via prefix counts: 6044629098073145873530940275869466724347985002581 bits: 163

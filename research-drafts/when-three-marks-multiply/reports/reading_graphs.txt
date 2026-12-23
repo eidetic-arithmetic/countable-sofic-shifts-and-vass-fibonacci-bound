@@ -1,0 +1,8 @@
+Gap pairs after 0 through 99 deletions: 14400
+Recovered X incidence sizes: 12 singles, 12 pairs, terminal charge -1
+Recovered X incidence sizes: 12 singles, 12 pairs, terminal charge +1
+Recovered Y incidence sizes: 6 singles, 6 pairs, terminal charge +0
+Factor graph backgrounds, X edges, Y edges: 84 8307 8091
+Triple path tests: 324 common binary code length: 27
+Pre-injective projection on all patterns: 103302 to 37470, input backgrounds 3988
+Retraction on all patterns: 162350 to 49268, input backgrounds 5298

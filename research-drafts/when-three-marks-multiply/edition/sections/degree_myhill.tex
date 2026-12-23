@@ -1,0 +1,201 @@
+\section{A proper retraction within one system}
+\label{ex:myhillfour}
+
+The \emph{Myhill property} says that every
+pre-injective self-map is onto. The Moore property
+is the converse implication. Surjunctivity says
+that every injective self-map is onto, injunctivity
+that every onto self-map is injective. These are
+the four questions for sofic systems in
+\cite[Section 9, Question 2]{ex:inj}.
+
+\begin{theorem}[Myhill recognition]\label{ex:myhillundec}
+For binary countable sofic shifts of rank four the
+Myhill property is complete among complements of
+computably enumerable sets. This holds even with
+both of the following promises.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item Every self-map which is injective or onto
+ is an automorphism.
+ \item If the property fails, it fails by a proper
+ pre-injective retraction, an act $f$ with $f^2=f$
+ and $f\ne1$.
+\end{enumerate}
+\end{theorem}
+
+In particular all three other properties can
+hold throughout a family on which this last
+question remains undecidable. The construction
+places the two sides of the previous test within
+one and the same system. There is one danger in
+doing so. A pre-injective map could fail to cover
+the system for reasons having nothing to do with
+the test. We exclude that possibility explicitly.
+
+\subsection{All the backgrounds move together}
+
+Take the two systems of
+Section~\ref{ex:prefour} \emph{before} adding the
+anchors. Call them $X$ and $Y$, on disjoint letters.
+Take both sets of words. Add two selector backgrounds
+$z_X,z_Y$ and one single mark from $z_X$ to each
+background in $X$, and from $z_Y$ to each background
+in $Y$. As with all new marks in this section they
+occur only alone, with their two specified ends.
+Extend $\pi$ on backgrounds by $\pi z_X=z_Y$.
+
+Use one transitive tournament of anchors, again
+larger than twice the total number of other
+backgrounds plus two. Give each non-anchor
+background $b$, including each selector, its own
+distinct anchor $A_b$. Add marks in both directions
+between $b$ and $A_b$. When $b$ is on the input
+side add such a connection also between $\pi b$
+and $A_b$. This defines a single system $Z$.
+
+There is still no disturbance from a background
+to itself. Any pre-injective self-map induces an
+endomorphism of the directed relation of disturbances
+on backgrounds. The same holds for any injective
+or onto self-map. In the onto case every background
+is hit by a background, by considering ends. Hence
+the background map is a permutation, so a disturbance
+still has distinct image ends.
+
+The anchors are fixed as before. Indeed any
+non-anchor sees at most as many anchors as there
+are non-anchors, by construction. Each output
+background $y$, including $z_Y$, is fixed by its
+private bidirectional connection. An input
+background $x$ can go only to $x$ or $\pi x$.
+The selector $z_X$ makes this choice simultaneous.
+There are no selector marks across the two sides.
+Thus either every background is fixed, or the
+entire input side goes to the output side by $\pi$.
+
+In the second case the map restricted to $X$
+is necessarily a rule to $Y$ over $\pi$. No
+added mark has both ends among the original
+backgrounds of $Y$. Conversely a pre-injective
+rule over $\pi$ extends to a pre-injective
+retraction. Fix the output side and the anchors.
+Apply the prescribed change of ends to the input
+selector and anchor marks without changing their
+positions. These new orbits have separate ordered
+pairs of input ends, and all changes agree at
+the constant ends. The image misses every input
+background.
+
+\subsection{No other source of loss}
+
+It remains to show that every injective or onto
+self-map of $Z$ is an automorphism. Both have
+permutations on backgrounds and hence fix them.
+All isolated connecting marks between selectors,
+anchors and other backgrounds are covered exactly
+once by their ends. Inside each side, singles,
+pairs and triples have specified lengths by
+the stage differences, and the three kinds of
+words on each directed bridge have distinct ends.
+
+In either case the ordinary single-mark orbits are
+permuted, since they form a finite list and the map
+on that list is injective or onto. Take a positive
+power to fix them as orbits. It will suffice to
+show that this power is an automorphism. For each
+link the two comparisons force equality of the
+motions of the linked single marks, and complete
+coverage with uniqueness of all bridge pairs.
+For an injection this was proved in
+Section~\ref{ex:prefour}. For a surjection both
+counts give the reverse inequalities and hence
+the same equality by the reverse link.
+
+We claim that every ordinary pair of consecutive
+marks has displacement difference zero.
+\begin{itemize}
+ \item On $X$, placing a distant third mark on
+ the right forces the very input pair type to be
+ preserved, since the successor letter specifies
+ the two preceding indices uniquely, with their
+ starts fixed by the steps. Thus on each type
+ we have $s_a\le s_b$ for successive letters
+ $a,b$ in the injective case, $s_a\ge s_b$ in
+ the onto case. These relations go around cycles,
+ including the changes of stage and of $p$.
+ \item On $Y$, the vertex reading any reference
+ $X_0$ places $X_0$ at plus position zero and
+ the origin at minus position zero. At the same
+ stage these \emph{are the same output letter}.
+ The comparisons consequently force the motions
+ of the two reference representatives to agree.
+ All references thus have the same motion on
+ this side. Every ordinary single mark at an
+ equation or reading vertex is tied to a reference.
+ At one-letter vertices use the preceding cycle
+ argument directly.
+\end{itemize}
+
+The count through $A$ on all ordinary pairs now
+equals the total number of available places,
+for every sufficiently large $A$. Therefore
+these pairs are covered once each. A short pair
+on $Y$ may have changed type. This causes no
+problem in counting triples. On either side each
+ordinary pair has a unique preceding and following
+ordinary letter in a triple, including the required
+stage and starting background. Thus successor
+on pair types is a permutation. Sum over those
+types at a vertex, including all starts, just
+as in the calculation of \eqref{ex:prequadratic}.
+All $d_i$ vanish. At each output distance the
+total of the $g_i$ is the number of pair types
+by the bijection just proved. Hence the two
+strip errors cancel by \eqref{ex:sumerrors}.
+The finite changes of triples on input and output
+are identical, since we are testing a self-map
+with fixed backgrounds. The triple count through
+every large square is exactly the capacity.
+An injection or a surjection therefore covers
+every triple exactly once. This proves the claim
+about self-maps.
+
+Finally any pre-injective map fixing the backgrounds
+is injective. Indeed equality of images forces
+equality of both ends, and then pre-injectivity
+applies. The preceding argument proves it is onto.
+Failure of the Myhill property is consequently
+equivalent to the existence of the required rule
+over $\pi$, and hence to solvability of the
+integer calculation. This proves hardness. Failure
+is computably enumerable by testing successive
+window rules for pre-injectivity and for a missing
+output word. The binary comparison preserves all
+four properties. A base retraction lifts to a
+retraction by keeping phase. The rank remains four.
+This proves Theorem~\ref{ex:myhillundec}.
+
+\subsection{Two boundaries}
+
+For countable sofic shifts, through rank three
+one can decide the existence of a factor, of a
+pre-injective map, and of a map with a given fibre
+bound. One can also decide the Myhill property.
+The linearization and the all-rank results on
+conjugacy, embedding and the three other self-map
+questions are proved in the accompanying text
+\emph{Conjugacy of countable sofic shifts}.
+The proofs above put all four failures of decision
+at rank four.
+
+The other boundary cuts across the first. On
+passing from one lift to two, even when coverage
+is optional, the rule can divide the tests which
+a pair sustains. On passing from two marks to three
+it can test the division itself. A common third
+mark can require the pieces to exhaust the supply
+or it can require them to be disjoint. Returning
+to the same ends converts one requirement into
+the other. Their joint effect is the arithmetic
+of whole systems of integer equations.
+

@@ -1,0 +1,138 @@
+\section{From an equation to a finite graph}
+\label{ex:graphprogram}
+
+One can test these constructions at three different
+levels. The first is the arithmetic, the second
+the local rules on actual positions, and the third
+the labels of the paths of finite graphs. We give
+details of the implementations so that even the
+part of the construction fixing background names
+can be checked.
+
+\subsection{How many comparisons name a background?}
+
+There is no need to buy a separate anchor or a
+long path for each background. Here are smaller
+versions of the constructions used above. In
+each case all additional tests are single marks
+used alone.
+
+In the factor construction first omit the pendant
+paths. Give the $N$ remaining vertices distinct
+binary words of length $h=\max(1,\lceil\log_2 N\rceil)$.
+Use a transitive tournament of $2h+2$ anchors,
+with two designated per bit. Tie a vertex in
+both directions to the appropriate one in each
+pair. As before, coverage gives a permutation of
+backgrounds preserving the relation between
+distinct ends, which is the same on both sides.
+Only the anchors participate in an incidence
+present in just one direction, since all the
+original links used both directions. Their order
+fixes them all and the ties then fix all the other
+vertices. All the new orbits have a unique lift
+by their ends. They add no conditions on motions.
+
+In the staged tests use one such word per
+\emph{output} background, including the output
+selector if used. Give each original input background
+the same word as its projection. Use $2h+42$
+anchors. Again make ties using the designated
+pairs. In the self-map test also reserve three
+anchors, one per value $p$, and a fourth one
+for the output side. Tie every output background
+to the fourth. Tie each input background and its
+projection to the anchor for its $p$, treating
+the input selector as having $p=0$.
+
+To verify rigidity, ignore orientations temporarily.
+Among the original staged vertices any clique
+lies over at most two vertices of the comparison
+graph. That graph is bipartite, with intermediate
+vertices on one side and all others on the other.
+There are at most eighteen backgrounds per vertex.
+In the self-map test the two sides are separate
+off the anchors, and at most one selector can be
+included. Hence any clique containing a non-anchor
+has size at most
+\[
+                   2\cdot18+1+h+4<2h+42 ,
+\]
+since the non-anchor sees at most $h+4$ anchors.
+The order of the anchors again fixes them all.
+In the two-system test the bit names force the
+projection. In the self-map test each output
+background is fixed by its word and the fourth
+test. An input background can go only to itself
+or its projection, since the last test distinguishes
+the three inputs with a given word. The selector
+then works exactly as before. All extra ties have
+the required images, including when both sides of
+the self-comparison come together.
+
+These versions use $O(N\log(2N))$ additional
+marks and $O(\log(2N))$ anchors for $N$ ordinary
+backgrounds. The constants here are just convenient
+bounds. The comparisons distinguish names by tests
+which are themselves incapable of joining an
+ordinary word.
+
+\subsection{Making the two signs}
+
+For $xy=6$, take the two vertices with $2xy=12$
+and $-2xy=-12$. With $x=2,y=3$ the positive
+vertex has the two readings of the hexagon with
+plus motions $(2,0,3,0,0,0)$ and the corresponding
+opposite motions. In \eqref{ex:hexrelation} take
+$C=0$. Three distances suffice and are necessary
+for the lists. Moving the $3$ next to the $2$
+gives the negative vertex. The full factor example
+in the checks includes also the reference readings,
+the comparisons and the binary names. It has
+$84$ backgrounds on each side.
+
+To make $k$ deletions, write $k=m^2+r$ with
+$0\le r\le2m$. At first distance $1\le t\le m$
+the smallest surviving second distance is
+$m+1+\mathbf1_{t\le r}$. At $t=m+1$ it is
+$1+\max(0,r-m)$. All larger first distances
+permit every second distance. This gives paths
+with fixed and lower-bounded spacings. To add
+orbits instead, use the omitted spacings on the
+specified exceptional word. Keep separate states
+for different path descriptions and count only
+the labels they read. In particular a fixed
+internal spacing has no blank loop on it. Such
+a loop could turn a finite exception into an
+unlimited family.
+
+\subsection{Checking the three calculations}
+
+The program \texttt{tools/pair\_readings.py} solves
+\eqref{ex:netmatches} with the smallest bound and
+decomposes the resulting multigraph. When taking
+a matching, take as many copies of it at once
+as the edge counts permit. This eliminates an edge
+at each step. Prefix sums on the resulting intervals
+give the forward rule and binary search gives all
+nonblank lifts. The same code handles repeated
+triples in the bounded examples by supplying the
+required copies of each endpoint. The order of
+a matching can change the local rule. Its required
+margins are checked without trusting the solver.
+
+The program \texttt{tools/reading\_graphs.py}
+maps signed sums of products and comparisons of
+differences to finite graphs. It also gives the
+one-way test \eqref{ex:switchcycle} for the
+factor calculation, the staged comparison and the
+single self-test. The corresponding checks compare
+the actual path languages with the spacing
+prescription, read the isolated hexagon vertices
+back through the general table calculation, and
+test the ordered pairs of ends of the staged
+comparison. These are finite checks of the
+constructions. The unbounded quantification over
+local rules in the decision results is handled by
+the proofs above.
+

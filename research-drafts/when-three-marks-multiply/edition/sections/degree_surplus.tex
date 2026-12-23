@@ -1,0 +1,215 @@
+\section{Every use of the surplus}
+\label{ex:allsurplus}
+
+Remove tightness. Suppose that after meeting
+every demand from the output triples, the square
+still has $e_v=k_v-Q_v$ available input orbits.
+For example we could send one of these orbits to
+a single background. All its different translates
+would then agree in image. Without changing the
+systems or any single or pair action, we would
+have created an infinite fibre.
+
+Can the whole freedom given by the surplus be
+calculated? In particular could a different
+representative of the same lower record change
+\emph{how much} is available?
+
+\subsection{The price is determined by identifications of singles}
+
+Suppress $v$. Write $Q(s)=\sum_i d_i s_{i+2}$,
+where a successor is always on the same cycle.
+Let $b$ be any assignment to the output letters,
+and put $t_i=b_{W_i}$. By the endpoint conditions
+of \eqref{ex:netmatches},
+\[
+            \sum_{i:r_i=c}d_i=0,\qquad
+            \sum_{i:\ell_i=c}d_i=0
+               \qquad(\text{every letter }c).
+\]
+For the first identity, sum the right endpoint
+equations over all pair graphs with that endpoint.
+The other is its left counterpart. Consequently
+\[
+\begin{split}
+ Q(s+t)-Q(s)-Q(t)
+       &= \sum_i d_i b_{r_i}
+              +\sum_i(t_i-t_{i+1})s_{i+2}\\
+       &= \sum_i d_i b_{r_i}-\sum_i d_i b_{\ell_i}=0 .
+\end{split}
+ \tag{TM25}\label{ex:orthogonalprice}
+\]
+If $s+t$ also comes from matchings, the difference
+$t$ satisfies both endpoint identities. Apply the
+first to $\sum_i(t_i-t_{i+1})b_{r_i}$ to get
+$Q(t)=0$. Finally adding a constant within a cycle
+never changes $Q$. Thus the quadratic price depends
+only on \eqref{ex:pairinvariant}. In particular,
+knowing the identifications among lifts of single
+marks, up to the permitted input translations, already
+determines all the numbers $e_v$. No test on a pair
+or triple fibre is required to \emph{read} them.
+
+\subsection{A partition for each possible gathering}
+
+Fix a lower record, meaning (i) and (ii) in
+Section~\ref{ex:matchingrecord}, realized by the
+comparison and matching conditions. To be precise
+about (ii), one may simply use a nonnegative
+integer for the number of uses of each matching
+other than the distinguished one at each $w$.
+Add their changes from ordinary for
+\eqref{ex:netmatches}, and count nonordinary
+sets among them for (ii). There is no further
+condition for simultaneous realization. Lay the
+finite lists at each $w$ along the positive
+integers and continue with the distinguished
+matching. Require also $e_v\ge0$.
+
+Let $a_v$ be the number of output letters and
+$p_v$ the number of distinct two-letter output
+words in the cycles of this vertex. Write
+\[
+       P_m(z)=\prod_{j=1}^m(1-z^j)^{-1},\qquad
+                 P_\infty(z)=\prod_{j\ge1}(1-z^j)^{-1}.
+\]
+Products are formal series. Use just the nonordinary
+sets of this vertex in the following product.
+
+\begin{theorem}[All factors with a given lower record]
+\label{ex:surpluscount}
+The number of conjugacy classes of arbitrary factors
+with the given lower record is the product over
+vertices of
+\[
+       [z^{e_v}]\ \frac{P_\infty(z)^{\,p_v+1}}
+                            {(1-z)^{a_v+1}}
+                       \prod_{S\text{ nonordinary}}P_{x_S}(z).
+ \tag{TM26}\label{ex:partitionsurplus}
+\]
+For finite-to-one factors replace $a_v+1$ by
+$a_v$ in the denominator. Thus the same
+calculation counts all factors with at least
+one infinite fibre by subtraction of the two
+products.
+\end{theorem}
+\begin{proof}
+The lower matching argument of
+Section~\ref{ex:factorfour} applies whether or not
+there is equality at the square. Each output
+triple orbit needs at least one input triple orbit.
+The only input triples which can fail to give
+triples lie in a bounded rectangle by the strip
+rule. For large $A$, count all these as well as
+all triples going to the square through $A$.
+The result is exactly $nA^2+e_v$, by the very
+calculation of \eqref{ex:factorbox}. Subtract one
+for each covered output triple orbit in the square.
+This gives the same $e_v$ as $A$ increases. All
+multiplicities below count surplus \emph{orbits}.
+There can be only finitely many of them.
+
+Their distribution supplies the following data.
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item Count the triples sent to the background,
+ and separately the triples sent to each single
+ letter. These $a_v+1$ independent numbers are
+ nonnegative. The first must vanish for finite
+ fibres and is the only way to obtain an infinite
+ fibre.
+ \item Over a pair orbit with input pair set $S$,
+ count the additional input triples. Keep the
+ multiset of the positive answers for each $S$.
+ For an ordinary $S$ there are infinitely many
+ available pair orbits. For a nonordinary $S$
+ there are $x_S$ of them.
+ \item Over each triple orbit count the lifts in
+ excess of one. Keep the multiset of the positive
+ answers, throughout this vertex.
+\end{enumerate}
+There are no other destinations, by the ends.
+These data are invariant under conjugacy. On
+ordinary words the number of marks is distinguished
+by the successive derivatives, with triples
+isolated, pairs isolated at the next step and
+single marks at the following one. The background
+and comparison tests distinguish vertices and
+fix the single types. They also fix each input pair
+type as in Theorem~\ref{ex:tightrecord}.
+
+Any assignment of total $e_v$ is possible. In the
+construction for \eqref{ex:factorbox}, take a large
+enough square to include the triple destinations
+required in (c). Cover it once. The remaining $e_v$
+input orbits can now be assigned by translation to
+any of the indicated nonperiodic orbits, or collapsed
+to the background. They all have those same ends.
+The finitely many choices preserve locality.
+
+For completeness of the data, repeat the proof of
+Theorem~\ref{ex:tightrecord}, matching the pair
+orbits with positive additional counts first,
+within each $S$ and according to those counts.
+This deletes equal finite numbers on both sides of
+the cutoff calculation \eqref{ex:histchange}.
+The input automorphism obtained there still exists,
+since its extension is a self-comparison with identical
+triple changes. It matches the kernels on the lower
+system. It remains to include the surplus triples.
+\begin{itemize}
+ \item Match the triples over the background.
+ Over a single or pair use the correspondence
+ of positions already given by the matched lower
+ lifts. That is, match all triple lifts over each
+ such output to the triple lifts over its corresponding
+ output and translate the matching along the orbit.
+ \item Match the groups of two or more input triples
+ over triple outputs by their cardinalities, using
+ an arbitrary correspondence of positions extended
+ by translation.
+\end{itemize}
+This prescribes the behaviour on only finitely
+many input triple orbits at the vertex. It can
+be achieved by composing the existing automorphism
+with an equivariant permutation of finitely many
+triple orbits. Indeed the further prescription is
+a partial bijection on a finite union, between equal
+numbers of free orbits, and we can match the
+complements and choose shifts. This permutation
+is continuous since the orbits are isolated and
+their only other limits are the same backgrounds.
+All unmatched triple lifts now have singleton
+kernel classes. Thus the entire kernels agree
+after an input change of coordinates. The same
+quotient argument supplies the output automorphism.
+
+The classical partition generating function
+$P_m$ counts multisets of positive integers
+with at most $m$ entries, by conjugating a partition
+to interchange greatest part and number of parts.
+Use it in (b), use $P_\infty$ also in (c), and
+use a geometric series per number in (a). Taking
+the coefficient at the prescribed total proves
+the formula.
+\end{proof}
+
+As an example, take a vertex with one pair of
+hexagons, zero single motions, and one additional
+triple. Keep the ordinary matchings. There are
+$1+6+12+1=20$ inequivalent uses of this orbit
+at the vertex, of which nineteen give finite
+fibres. Each of the twelve pair choices represents
+infinitely many possible destinations in the
+given coordinates. Even the choice of a triple
+destination represents just one class altogether.
+The means of making these choices interchangeable
+is itself a local act.
+
+This is a classification for the comparison systems
+of Section~\ref{ex:factorfour}. In a general countable
+sofic system a single erased disturbance may occur
+beside arbitrarily distant visible ones. It then
+contributes to many different fibres at once.
+The finite surplus argument made essential use
+of exhaustion on all the lower layers.
+

@@ -1,0 +1,153 @@
+\section{A hexagon read both ways}
+\label{ex:hexagon}
+
+Take two cycles at a vertex. Label the single marks
+of the first by $i^+$, those of the second by $i^-$,
+with $i$ modulo six. The first proceeds by $+1$ and
+the second by $-1$. On both write the same six letters,
+one per residue. Thus
+\[
+                 W_{i^+}=W_{i^-}=i .
+\]
+The two readings use once each directed side of
+a hexagon. Every pair is read once. Every letter
+is read twice.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+                    every node/.style={font=\small}]
+\foreach \i in {0,1,...,5}{
+  \coordinate (c\i) at ({120-60*\i}:1.75);
+  \node[fill=white,inner sep=2pt] (n\i) at (c\i) {$\i$};
+}
+\foreach \i/\j in {1/2,2/3,3/4,4/5,5/0}{
+  \draw[edgegray] (n\i) -- (n\j);
+}
+\draw[->,line width=1.4pt,tide] (n0) -- (n1);
+\draw[->,line width=1.4pt,umber] (n4) -- (n3);
+\draw[->,tide,thick] (n5) to[bend left=10] (n0);
+\draw[->,tide,thick] (n1) to[bend left=10] (n2);
+\draw[->,umber,thick] (n5) to[bend right=10] (n4);
+\draw[->,umber,thick] (n3) to[bend right=10] (n2);
+\node[anchor=west] at (2.2,.92) {Outside letters};
+\node[anchor=west,text=tide] at (2.2,.35)
+      {$5\ \big|\ 0^+\ 1^+\ \big|\ 2$};
+\node[anchor=west,text=umber] at (2.2,-.25)
+      {$5\ \big|\ 4^-\ 3^-\ \big|\ 2$};
+\node[anchor=west] at (2.2,-.92) {One place for each reading};
+\end{tikzpicture}
+\end{center}
+
+The pair starting at $i^+$ has outside letters
+$i-1,i+2$. Just one other input pair has these
+outside letters. It starts at $(i+4)^-$ and
+continues to $(i+3)^-$. These are all the
+coincidences. Hence at each distance these two
+indices between them have to supply two distinct
+output places. Either index may supply either place.
+In particular \eqref{ex:factorrows} gives
+\[
+ (s_i^+-s_{i+1}^+)+(s_{i+4}^--s_{i+3}^-)=0 ,
+     \qquad s_{i+3}^--s_i^+=C
+               \quad\text{independent of }i.
+ \tag{TM19}\label{ex:hexrelation}
+\]
+Conversely this is sufficient for the matchings.
+If the first difference is $d>0$, give the first
+index both places at $d$ distances and the other
+index neither. For $d<0$ interchange their roles.
+At all remaining distances use the ordinary list.
+
+Adding a constant or reversing the cyclic order
+leaves \eqref{ex:threebilin} unchanged, by a shift
+of summation indices. Thus the contribution of the
+two cycles together is
+\[
+                   2\sum_{i\bmod6}s_i^+
+                                     (s_{i+2}^+-s_{i+1}^+).
+ \tag{TM20}\label{ex:hexform}
+\]
+Use as many such pairs of cycles as desired at a
+vertex, with disjoint alphabets. Their outside
+letters cannot mix. Their contributions add, for
+the final finite rectangle may mix all their triples.
+
+\subsection{Every integral computation}
+
+Use a one-letter loop as a reference for each
+integer, including an origin of motion $T$.
+Write all assigned values relative to $T$. As
+in Section~\ref{ex:degreegates}, insert a fresh
+intermediate vertex for each connection from a
+cycle position to a reference. This time each such
+vertex also uses just a single loop with one letter.
+Connect every position on \emph{both} cycles to
+its indicated reference. All these comparisons
+are in both directions. The graph is simple. Each
+added reference or intermediate vertex has $k_v=0$
+and contributes zero to the quadratic calculation.
+
+The following three operations suffice.
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item To require $A-C=B-D$, set all plus positions
+ to $C$ except position zero, set to $A$. Set all
+ minus positions to $D$ except position three,
+ set to $B$. Equation \eqref{ex:hexrelation}
+ is precisely the desired condition, and
+ \eqref{ex:hexform} vanishes. Take $k_v=0$.
+ \item To contribute $2XY$, place $X,Y$ at plus
+ positions zero and two, with zero elsewhere. Use
+ the same values three places on in the minus
+ cycle. To contribute $-2XY$, put the two values
+ at zero and one instead, with the same convention
+ on the other cycle. This includes squares.
+ \item To require a sum of products $F$ to equal
+ $b$, put the contributions giving $2F$ on a
+ common vertex with $k_v=2b$, and do the same
+ for $-2F$ with $k_v=-2b$ at another vertex.
+ The two inequalities \eqref{ex:factordemand}
+ give equality. In the other direction equality
+ gives both inequalities and suffices for the
+ entire local construction.
+\end{enumerate}
+We include also, for each reference value $X$,
+a vertex reading that value alone at plus position
+zero and minus position three, with zeros elsewhere
+and $k_v=0$. It imposes no further constraint. Its
+use will be to make the given value observable.
+
+Take $U^2=1$, $PU=t$, and use ordinary additions
+and $XY=UZ$ for multiplication. Divide by $U$ to
+read an integer solution with parameter $t$. In
+the other direction take $U=1$. The integer version
+of Diophantine representation used in
+Section~\ref{ex:degreegates} now proves the desired
+reduction. The graph, alphabet and target remain
+fixed. Just two signed counts on the source vary.
+
+All inequalities are equalities, including at
+auxiliary vertices. Every factor is consequently
+one-to-one over all triples, the bridge words,
+the ordinary pairs, the backgrounds, and the
+single letters of the one-letter loops. The only
+remaining fibres are over the single letters of
+the hexagons. Each such point has precisely the
+two lifts $i^+,i^-$ with their assigned motions.
+These orbits belong to the second derivative.
+The systems are countable sofic of rank four
+by the same path and limit description as in
+Section~\ref{ex:degreequestion}. The common
+binary code of Section~\ref{ex:degreegates} preserves
+these assertions. At most one integer count per
+sign depends on $t$, and arbitrary rules are
+enumerable and testable for coverage by regular
+language equality. This proves
+Theorem~\ref{ex:factorundec}.
+
+In particular the problem cannot be decided even
+under the promise that every successful map will
+be one-to-one on the dense set of isolated points.
+The entire ambiguity of the map is concentrated
+on a finite list of orbits which need two successive
+passages to limits to become isolated.
+

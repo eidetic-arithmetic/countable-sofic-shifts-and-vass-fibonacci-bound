@@ -1,0 +1,210 @@
+\section{Forcing integer arithmetic by the systems alone}
+\label{ex:degreegates}
+
+We implement equations by the tests just obtained.
+The first test compares single motions. The second
+compares sums at opposite positions. The third asks
+for the change in the square of distances. All three
+are forced by an upper bound on a fibre.
+
+\subsection{Sharing an integer and comparing two sums}
+
+For each integer to be shared, use a vertex with its
+main position zero serving as a reference. Also take
+a reference for the origin with motion $T$. A variable
+denotes the difference between its reference motion
+and $T$. A specified occurrence of the variable at
+some vertex can be connected to the reference by a
+link, using the specified position and the reference
+position. To avoid repeated edges, make a new
+intermediate vertex for each connection, using position
+zero of that vertex for both links. Each link has the
+two directions used in \eqref{ex:motionlink}. Thus
+the underlying directed graph is simple. On a reference
+or intermediate vertex set $k_v=0$. Any value at its
+position zero is possible by taking that same motion
+on the entire vertex. No extra condition on the value
+is imposed.
+
+On every vertex used for an equation, including a
+comparison of sums, connect all its additional cycle
+positions to the origin by such links. There is no
+need to repeat this requirement on reference and
+intermediate vertices. Thus we can use
+\eqref{ex:opposites} and \eqref{ex:motionineq}
+throughout the calculation.
+
+To force $A+B=C+D$, place the first two values at
+opposite positions $0,4$, the next two at $2,6$,
+all measured from $T$. Put $k_v=0$. Necessity follows
+from \eqref{ex:opposites}. In using this comparison we
+will have $A+B$ even in the desired solutions. Then
+set the remaining four positions to $T+(A+B)/2$.
+All opposite sums agree. Subtracting this common
+midpoint from the motions gives zero at all odd
+positions and opposite values at opposite positions.
+The quadratic form is zero. This last assertion
+also follows from the next calculation.
+
+Store ordinary variables as even integers $X$.
+Require $X=2x$ by one comparison $X+0=x+x$, with
+an unrestricted reference for $x$. Subsequent sums
+of two stored values are even. Thus addition, equality
+and negatives of stored values are available with
+the stated sufficiency. The zero in these comparisons
+means the origin reference.
+
+\subsection{Changing an inequality into an equation}
+
+The expression $Q$ is unchanged on adding a common
+constant to all eight motions. When the opposite
+sums agree, subtract half their value. The resulting
+eight entries have the form
+\[
+                    (a,b,c,d,-a,-b,-c,-d).
+\]
+They may be half-integral in general. Direct
+substitution gives
+\[
+                  Q=2\bigl((a-c)d-(a+c)b\bigr).
+ \tag{TM14}\label{ex:producteight}
+\]
+In particular interchanging positions $1,5$ and also
+$3,7$ negates this answer. To require $Q=k$, construct
+one vertex with the chosen entries and $k_v=k$, and
+a second with the interchanged entries and $k_v=-k$.
+Use links to the same references in the two orders.
+The two upper-bound tests \eqref{ex:motionineq}
+force equality. Conversely a solution gives equality
+on both vertices, as required for the construction
+of the rule.
+
+For every use of \eqref{ex:producteight} below
+prescribe the eight entries by links to the stored
+values shown and their negatives, with origin $T$.
+Use the two vertices just described. The following
+are the required instructions:
+\[
+\begin{array}{l|c|c}
+ \text{requirement}& (a,b,c,d)& k \\ \hline
+ U^2=4        &(U,-U,0,0)&8\\
+ P U=4t       &(P,-U,0,0)&8t\\
+ X Y=U Z      &(U+X,Z,U-X,Y)&0
+\end{array}
+\]
+For the last line \eqref{ex:producteight} reads
+$4(XY-UZ)$. Here $t$ is the external parameter.
+Since $U=\pm 2$, dividing all the stored values
+by $U$ gives integers with unit one, parameter
+$P/U=t$, ordinary addition, and ordinary multiplication.
+Conversely any integer computation with these
+requirements is realized by taking $U=2$ and doubling
+its values. All the parity requirements on the
+comparisons of sums hold.
+
+\subsection{The decision reduction}
+
+Fix a computably enumerable complete set $E$ of
+natural numbers. Use a polynomial whose existential
+solvability at $t$ is equivalent to $t\in E$, by
+\cite{ex:dprm}. We can use unrestricted integer
+unknowns throughout. In a representation over the
+naturals replace each such unknown by a sum of four
+integer squares, using Lagrange's four-square theorem.
+Write the polynomial calculation by the additions,
+signs, unit, parameter and multiplications just
+described, with a final equality. The graph, the
+incidences of its comparisons and the target depend
+only on this fixed calculation. Only the two signed
+counts for the parameter vary, by $8t$ and $-8t$.
+The corresponding finite changes to the source are
+effective.
+
+An arbitrary rule with bound $q$ forces a solution
+by \eqref{ex:motionlink}--\eqref{ex:producteight}.
+Conversely a solution supplies motions with equality
+in all required bounds. At every reference and
+intermediate vertex choose the common motion described
+above. The preceding construction gives a rule with
+exactly $q$ lifts everywhere. This proves the theorem
+on finite alphabets.
+
+For completeness, existence at a fixed bound is also
+semidecidable for arbitrary finite sofic presentations.
+Enumerate window rules, checking image inclusion by
+finite automata. To detect $q+1$ different preimages
+of one output, take the product graph of $q+1$
+input copies synchronized by output, using higher
+blocks for the windows. Check for a finite path on
+a bi-infinite walk witnessing at least one difference
+of \emph{input letters} on each pair of tracks.
+All differences of a given finite family can be
+witnessed in one finite interval. Coverage, when
+required, is equality of the output and target
+languages. This confirms the enumerable upper bounds
+without any parameterization of the maps.
+
+\subsection{Binary systems}
+
+We give a common fixed-length code on the two
+alphabets. Choose distinct words of length $r$
+starting with $110$, ending in $0$ and with no
+further $11$. Take all translates of concatenations
+in the two systems. The word $11$ identifies the
+alignment. Thus each new system is a constant length
+suspension, with translation
+\[
+         S(x,i)=(x,i+1)\quad (0\le i<r-1),
+                  \qquad S(x,r-1)=(Tx,0)
+\]
+for the base right translation $T$. Replacing edges
+by paths gives the sofic presentations. Rank is
+unchanged, since the underlying space is a finite
+disjoint union of copies of the original.
+
+For any rule on the suspensions the difference
+between output and input phases is a continuous
+invariant function with values modulo $r$. On each
+of its clopen invariant level sets precompose the
+rule with the source translation by the negative
+of that phase difference. This change is a single
+automorphism, defined by translations on disjoint
+invariant sets. It leaves the sizes of all fibres
+unchanged. The new rule preserves phase. Restrict
+it to phase zero. It intertwines the base translations
+since these are $S^r$ there, and each fibre at phase
+zero is entirely in phase zero. Conversely a base
+rule extends by keeping phase. All the requirements
+therefore pass in both directions. This completes
+Theorem~\ref{ex:degreegap}.
+
+\subsection{Two qualifications and a sharper one-sided version}
+
+The negative instances in the reduction still admit
+onto rules. The theorem proves undecidability of the
+multiplicity question. Coverage alone calls for another construction,
+given in Section~\ref{ex:factorfour}.
+
+If the question is whether \emph{exactly} $q$ inputs
+can be provided everywhere, omit the second, sign-reversed
+vertex in each use of \eqref{ex:producteight}. Equality
+in \eqref{ex:motionineq} is now automatic. All $k_v$
+are nonnegative and a single one varies. Allow this
+one to be any $n\ge0$. At $n=8t$ the preceding
+equivalence still holds. Thus for the exact question
+one can require the sources to be nested and to
+increase by only one isolated orbit at a time, even
+after binary encoding. The number of periodic points
+also shows that any constant finite fibre size on
+the original presentations must be $q$. This last
+conclusion passes through the suspension comparison.
+
+There are two independent sharp thresholds here.
+Embedding and conjugacy are decidable on countable
+sofic systems, as proved in the companion text
+\emph{Conjugacy of countable sofic shifts}. The extra allowance of one
+input makes the upper-bound question undecidable.
+At each fixed bound, the same companion text gives a
+linear test after a finite choice through rank three. Rank four
+already suffices for the full obstruction.
+

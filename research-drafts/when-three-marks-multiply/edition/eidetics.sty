@@ -1,0 +1,98 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{eidetics}[2026/12/13 Eidetics research edition]
+\RequirePackage[letterpaper,top=1.03in,bottom=1in,left=1.12in,right=1.12in,headheight=15pt,headsep=19pt,footskip=28pt]{geometry}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{microtype,booktabs,longtable,array,tabularx}
+\RequirePackage{enumitem,xcolor,fancyhdr,titlesec,xurl}
+\RequirePackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{182635}
+\definecolor{tide}{HTML}{0B5557}
+\definecolor{umber}{HTML}{8D401E}
+\definecolor{printergray}{HTML}{565D63}
+\definecolor{edgegray}{HTML}{B5B9BA}
+\hypersetup{colorlinks=true,linkcolor=tide,citecolor=tide,urlcolor=umber,
+ pdfdisplaydoctitle=true,bookmarksdepth=2,pdfstartview=FitH,
+ pdftitle={Eidetics. Gathering and distinction},
+ pdfauthor={Jason Gray (source text). OpenAI Codex (continuation draft)}}
+\urlstyle{same}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parskip}{2.6pt plus .7pt minus .5pt}
+\setlength{\parindent}{1.22em}
+\setlist{itemsep=2.2pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\renewcommand{\l@section}{\@dottedtocline{1}{0em}{2.15em}}
+\renewcommand{\l@subsection}{\@dottedtocline{2}{2.15em}{3.3em}}
+\titleformat{\section}[hang]{\normalfont\LARGE\bfseries\color{ink}}{\color{tide}\thesection}{.65em}{}
+\titleformat{\subsection}[hang]{\normalfont\large\bfseries\color{tide}}{\thesubsection}{.65em}{}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{13pt}
+\titlespacing*{\subsection}{0pt}{15pt plus 4pt minus 3pt}{6pt}
+\titlespacing*{\paragraph}{0pt}{9pt plus 2pt minus 2pt}{.55em}
+\newtheoremstyle{mainresult}{9pt plus 2pt minus 2pt}{6pt plus 1pt minus 1pt}{\itshape}{}{\color{ink}\bfseries}{.}{.55em}{}
+\newtheoremstyle{descriptiontext}{9pt plus 2pt minus 2pt}{6pt plus 1pt minus 1pt}{\normalfont}{}{\color{tide}\bfseries}{.}{.55em}{}
+\theoremstyle{mainresult}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{classical}[theorem]{Expository identification}
+\theoremstyle{descriptiontext}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\runningtitle}{Gathering and distinction}
+\newcommand{\partnamehere}{Gathering and distinction}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\scshape Eidetics\quad{\normalfont\small\color{printergray}\partnamehere}}
+\fancyhead[R]{\small\color{tide}\sffamily\bfseries\thepage}
+\fancyfoot[C]{}
+\renewcommand{\headrulewidth}{0.28pt}
+\renewcommand{\headrule}{{\color{edgegray}\hrule\@height\headrulewidth\@width\headwidth\vskip-\headrulewidth}}
+\newcommand{\division}[3]{%
+ \clearpage\refstepcounter{part}\thispagestyle{empty}%
+ \renewcommand{\partnamehere}{#1}%
+ \addcontentsline{toc}{part}{\protect\numberline{\thepart}#2}%
+ \vspace*{.23\textheight}
+ \noindent{\large\sffamily\bfseries\color{umber}PART \thepart}\par\vspace{11pt}
+ \noindent{\huge\bfseries\color{ink}#2\par}\vspace{6pt}
+ \noindent{\color{tide}\rule{3.5em}{1.1pt}}\par\vspace{8pt}
+ \noindent\begin{minipage}{.84\textwidth}\large #3\end{minipage}\par
+}
+\newcommand{\essay}[1]{\clearpage\input{sections/#1.tex}}
+\newcommand{\editiondate}{December 13, 2026}
+\newcommand{\starteidetics}[3]{%
+ \hypersetup{pageanchor=false}%
+ \begin{titlepage}
+ \pdfbookmark[0]{#1}{cover}%
+ \thispagestyle{empty}
+ \vspace*{35pt}
+ \noindent{\large\color{tide}\sffamily\bfseries EIDETICS}\par
+ \vspace{50pt}
+ \noindent{\raggedright\hyphenpenalty=10000\color{ink}\fontsize{33}{38}\selectfont\bfseries #1\par}
+ \vspace{9pt}
+ \noindent{\color{umber}\rule{3.7em}{1.4pt}}\par\vspace{22pt}
+ \noindent\begin{minipage}{.88\textwidth}\large\color{ink}#2\end{minipage}
+ \par\vfill
+ \noindent{\Large\bfseries A continuation of Jason Gray\textquoteright s Eidetics}\par
+ \noindent{\color{printergray}#3}\par\vspace{15pt}
+ \noindent{\sffamily\small \editiondate\quad$\cdot$\quad Research draft for review}
+ \end{titlepage}
+ \pagenumbering{roman}\hypersetup{pageanchor=true}}
+\newcommand{\contentspage}{%
+ \clearpage\pdfbookmark[0]{Contents}{contents}\tableofcontents
+ \clearpage\pagenumbering{arabic}}
+\newcommand{\startrefs}{\clearpage\phantomsection
+ \addcontentsline{toc}{section}{References}
+ \renewcommand{\partnamehere}{References}
+ \begin{thebibliography}{999}\small\raggedright}
+\newcommand{\finishrefs}{\end{thebibliography}}
+\raggedbottom
+\widowpenalty=3000
+\clubpenalty=3000
+\displaywidowpenalty=2200
+\allowdisplaybreaks[1]
+

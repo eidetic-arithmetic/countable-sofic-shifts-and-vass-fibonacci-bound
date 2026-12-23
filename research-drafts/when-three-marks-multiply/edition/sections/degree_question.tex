@@ -1,0 +1,150 @@
+\section{One more input than was asked for}
+\label{ex:degreequestion}
+
+Can the systems themselves force the arithmetic?
+Withdraw all requirements on how a fibre is divided
+among input types. Ask only for a cap on the
+\emph{number} of inputs over each output. We will
+even allow a point of the target to have no input
+at all.
+
+\begin{theorem}[Undecidability of one unit of multiplicity]
+\label{ex:degreegap}
+For each fixed integer $q\ge2$ there is a fixed
+binary countable sofic shift $Y$ and a computable
+family of binary countable sofic shifts $X_t$,
+all of Cantor--Bendixson rank four, with the
+following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item Every $X_t$ admits an onto local rule to $Y$
+ with at most $q+1$ preimages of each point.
+ \item The following three questions on $t$ have
+ the same answer.
+ \begin{itemize}
+  \item Is there any local rule $X_t\to Y$ with
+  at most $q$ preimages of each point?
+  \item Is there such an onto rule?
+  \item Is there a rule with exactly $q$ preimages
+  of \emph{every} point?
+ \end{itemize}
+ \item The set of affirmative instances is complete
+ among computably enumerable sets under many-one
+ reductions. No instance admits a rule with bound
+ smaller than $q$.
+\end{enumerate}
+Consequently the minimum possible largest fibre,
+whether or not coverage is demanded, is either $q$
+or $q+1$, and the distinction is undecidable.
+\end{theorem}
+
+There are no specified observations on the rule,
+no labels it has to respect and no prescribed action
+on periodic points. The proof uses classical
+Diophantine representation alone. Its dynamical
+ingredients will be four and eight letters in cyclic
+order and a way of tying two displacements together.
+Before the final conversion to a binary alphabet
+every string has at most three marks, possibly
+with different blank backgrounds at its ends.
+
+The assertion for $q=2$ puts the question just
+one step beyond asking for an embedding. Here the
+two possible prices are two and three. Notice that
+even a successful rule with two inputs over every
+output gives no permission to specify \emph{which}
+two inputs they shall be.
+
+\subsection{The system made from a graph}
+
+Use a finite directed graph with no loops and
+at most one edge of each ordered type. Give every
+vertex $v$ a separate blank background, a fixed
+point. We describe a source and a target. Within
+one background, use the words of marks of
+\eqref{ex:threemarkcycle} with arbitrary positive
+distances, including the single marks and blank.
+
+At each vertex of the target use one cycle of length
+four, with marks $y_0,\ldots,y_3$. At each vertex of
+the source use one main cycle $e_0,\ldots,e_7$ of
+length eight and $q-2$ separate cycles of length
+four with their own letters. These extra cycles use
+the same blank as the main cycle. No word of marks
+mixes cycles. Distinguish the letters at different
+vertices. Thus a source vertex has
+$8+4(q-2)=4q$ single-mark orbits.
+
+Prescribe an integer $k_v$ at each source vertex.
+If positive, add this many isolated triples of the
+main word $e_0 e_0 e_0$ up to translation as before.
+If negative, delete $|k_v|$ orbits of the main word
+$e_0 e_1 e_2$. Again use the first distance pairs
+in the order of Section~\ref{ex:threeprofiles}.
+There is at most one addition or deletion per
+distance pair at a vertex. Include also $q-1$
+isolated fixed points per vertex on the source
+side, on new letters. They do not participate
+in any of the following interactions.
+
+An edge $v\to w$ specifies a source letter $a$ at
+$v$ and a source letter $b$ at $w$. Write $[a],[b]$
+for their indices reduced modulo four. For each edge
+allow on the target a new bridge mark $P$, with blank
+$v$ before it and blank $w$ after it. Its possible
+words are
+\[
+                       P,\qquad y_{[a]}P,\qquad P y_{[b]} .
+ \tag{TM9}\label{ex:outbridge}
+\]
+The first ordinary mark here belongs to $v$,
+the last to $w$. On the source allow $q$ distinct
+bridge marks $P_1,\ldots,P_q$ on this edge, each
+with possible words
+\[
+                      P_i,\qquad a P_i,\qquad P_i b .
+ \tag{TM10}\label{ex:inbridge}
+\]
+The gaps are again arbitrary. No other combinations
+are allowed. In particular no triple contains a
+bridge. Each comparison will use \emph{both} directions
+of an edge, specifying $b,a$ on the reverse.
+
+All these systems have effective finite graph
+presentations. A finite exclusion of distance pairs
+in a three-mark word is regular, for instance by
+counting distances up to one more than the largest
+exception. The ends of each word admit the required
+blank loops. All one-sided or two-sided limits in
+this construction are already included. The
+derivatives remove, successively, the triples and
+two-mark bridge words together with isolated fixed
+points, the ordinary pairs and single bridges, the
+ordinary single marks, then the vertex backgrounds.
+Finite changes among triples do not change the rank
+of any ordinary pair, which still admits arbitrarily
+distant third marks.
+
+\subsection{An upper bound which never fails}
+
+There is always an onto rule of bound $q+1$.
+Keep positions, send each ordinary letter to its
+index modulo four and each bridge to the corresponding
+bridge. Send the isolated fixed points to their
+associated backgrounds along with the ordinary
+backgrounds. In the unmodified systems every output
+has exactly $q$ lifts. In particular for an ordinary
+word each first index modulo four lifts twice on
+the main cycle and once on each additional cycle.
+
+At a deletion one lift is lost and at least one
+remains. Send each added triple to the word
+$y_0 y_1 y_2$ in the same positions. This adds at
+most one lift to any output. The corrections are
+local because only finitely many added orbits occur,
+with bounded span and with a repeated consecutive
+letter which never occurs in an ordinary word.
+The lower bound $q$ for any rule of bounded
+multiplicity follows already by counting periodic
+points. There are $q$ times as many on the source
+side and they all map to periodic points.
+

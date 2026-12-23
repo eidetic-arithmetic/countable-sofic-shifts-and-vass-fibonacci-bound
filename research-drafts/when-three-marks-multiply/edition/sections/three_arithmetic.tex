@@ -1,0 +1,139 @@
+\section{An adjacent pair subtracts and a pair at distance two adds}
+\label{ex:threealgebra}
+
+Where did the multiplication enter? Expand the first
+formula in \eqref{ex:threeform}, writing $s_i=s_i^*$:
+\[
+            Q=\sum_i s_i s_{i+2}-\sum_i s_i s_{i+1}.
+ \tag{TM8}\label{ex:threebilin}
+\]
+A single nonzero place has value zero. Place $x_j$
+and $x_k$ two steps apart and one gets $x_j x_k$.
+Place the same entries next to one another and
+one gets $-x_j x_k$. This works also for a square,
+by using the same column twice at different positions.
+Between different pairs leave at least two zero
+positions, also around the join of the cycle. Thus
+every homogeneous quadratic form over the integers
+is obtained on one cycle, by repeating terms as
+needed. Further zeros give all the cycles different
+lengths.
+
+For example put $a,b$ two apart, then $c,d$ adjacent
+in a separate part of the same cycle. With no exceptional
+triple the condition is $ab=cd$. With a single
+exceptional triple it is $ab=cd+1$. One isolated
+input orbit changes the entire space of possible
+assignments of pair distances.
+
+\subsection{A specified amount of freedom}
+
+To prove Theorem~\ref{ex:arithfibres}, take a
+computably enumerable set complete under many-one
+reductions, for example a halting set. By the
+Davis--Putnam--Robinson--Matiyasevich theorem there
+is a fixed polynomial $P$ such that membership of
+$t$ is equivalent to the existence of a natural
+tuple $v$ with $P(t,v)=0$.
+
+Here are details of conversion to \eqref{ex:threeeq}
+which also control the number of solutions. Store a
+natural number $a$ by a positive variable $a+1$.
+Use a variable $u$ with $u^2=1$, so $u=1$. Store
+the input in $p$ by
+\[
+                                pu=t+1.
+\]
+Evaluate the two nonnegative sides of the polynomial
+equation by addition and multiplication, using extra
+variables for the successive answers. With stored
+values $A,B,C$, an addition and a multiplication
+respectively are
+\[
+       (C-A-B+u)u=0,\qquad
+       (C-u)u-(A-u)(B-u)=0 .
+\]
+Constants and equality of the two answers use linear
+relations multiplied by $u$. Thus the additional
+variables are uniquely determined whenever the initial
+numbers are given. All left sides are homogeneous
+quadratic forms. Use one cycle for each equation,
+and the private components already specified. The
+only varying right side is $t+1$. Its successive
+increments add one orbit at a time on that cycle.
+The alphabet, $M$, and all allowed profiles are fixed.
+
+Theorem~\ref{ex:thoned} now proves the asserted
+completeness, including enumerability by trying
+positive integer vectors. There can be no computable
+upper bound on the least radius of a successful rule
+in terms of $t$. Indeed any such bound would bound
+the sum of the variables by four times that amount
+and give a finite decision.
+
+For the counting assertion, apply the single-fold
+theorem \cite[Theorem 1.1]{ex:single} to the relation
+$i<F(t)$. It gives a polynomial with just one complete
+natural auxiliary tuple for each such $(t,i)$ and none
+otherwise. Include $i$ among the unknowns. The conversion
+just given preserves the entire number of solutions.
+By the exact distance record that number is now the
+number of conjugacy classes. This proves
+Theorem~\ref{ex:arithfibres}.
+
+\begin{corollary}[The inverse problem on two fixed systems]
+\label{ex:threefixed}
+There exist one fixed source and one fixed target as
+above with a fixed list of profiles such that even
+the question whether a given positive number occurs
+as $x_j$ for one designated $j$ is computably
+enumerable complete. More generally the simultaneous
+values of a designated list of $x_j-1$ can form any
+prescribed computably enumerable relation on natural
+tuples. Assuming the single-fold theorem the realization
+can be made one-to-one on conjugacy classes.
+\end{corollary}
+\begin{proof}
+Use the polynomial for the desired relation, leaving
+its arguments free among the variables and omitting
+the equation $pu=t+1$. The only exceptional orbit then
+needed is the one for $u^2=1$. The designated counts
+are the stored arguments. For the last assertion use
+the unique-witness polynomial and uniqueness of the
+calculation.
+\end{proof}
+
+In the other direction, an effective fixed system
+of the form here always gives a lower semicomputable
+number of classes with prescribed values on some of
+the coordinates. Enumerate the positive vectors,
+test the equations and count each vector once. Thus
+the counting result, with its stated external input,
+is an exact range statement.
+
+\subsection{How late can the first successful rule occur?}
+
+There is a stronger price assertion than the absence
+of a computable bound. Fix any partial computable
+function $b(t)$ with nonnegative integer values.
+Its graph is computably enumerable. Use a stored
+output variable for $4b(t)$, and keep $pu=t+1$.
+Then a rule exists exactly on the domain of $b$,
+and \emph{every} successful rule has radius strictly
+greater than $b(t)$ by \eqref{ex:threeshifts} and
+the bound preceding it. With the single-fold input
+all such rules at each successful $t$ can be made
+conjugate. Arbitrarily protracted search for an
+instrument can therefore coexist with complete
+absence of choice of its identity.
+
+In this calculation the ordinary count of the lifts
+at a point is constant, even on the backgrounds.
+The decisive observation gathers all the lifts at
+one pair of positions, distinguishing in that very
+act their possible continuations by a third mark.
+A change of this division on finitely many pair
+orbits changes the count on two intersecting strips
+of triples. It is the requirement to pay for their
+intersection just once that produces multiplication.
+

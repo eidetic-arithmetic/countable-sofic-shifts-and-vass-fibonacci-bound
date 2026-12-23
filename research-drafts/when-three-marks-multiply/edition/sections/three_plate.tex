@@ -1,0 +1,78 @@
+\subsection{Six places to be supplied}
+\label{ex:threeplate}
+
+Take the two positive counts $x_1=2$, $x_2=3$.
+Use a seven-letter cycle with the first column
+at index zero and the second at index two. Give
+the first profile distances $1,2$ and the second
+distances $3,4,5$. Here is the entire distribution
+of pair lifts on this cycle. Each small square counts
+the lifts of \emph{one} output, with its position
+as well as its distance fixed.
+
+\begin{center}
+\begin{tikzpicture}[x=.75cm,y=.60cm,
+    every node/.style={font=\small,inner sep=1pt}]
+\node[anchor=east,text=tide] at (0,.95) {Input type};
+\node[text=tide] at (4,1.9) {Distance on the output};
+\foreach \a in {1,...,7} \node at (\a,.95) {$\a$};
+\node at (8,.95) {$\cdots$};
+\node[text=tide] at (10,1.9) {Motions};
+\node at (9.4,.95) {$s_i^*$};
+\node at (10.7,.95) {$d_i$};
+\draw[edgegray] (.5,.52) -- (11.45,.52);
+\draw[edgegray] (8.6,.52) -- (8.6,-6.5);
+\foreach \i/\nexti/\s/\dd in
+ {0/1/2/2,1/2/0/-3,2/3/3/3,3/4/0/0,4/5/0/0,5/6/0/0,6/0/0/-2}{
+  \node[anchor=east] at (0,-\i) {$e_{\i}e_{\nexti}$};
+  \foreach \h in {1,...,7}{
+    \pgfmathtruncatemacro{\lift}{1+(\h<3)*((\i==0)-(\i==6))+(\h>=3)*(\h<=5)*((\i==2)-(\i==1))}
+    \ifnum\lift=2
+      \fill[tide!85] (\h-.48,-\i-.47) rectangle (\h+.48,-\i+.47);
+      \node[white] at (\h,-\i) {$2$};
+    \else
+      \ifnum\lift=0
+        \fill[umber!15] (\h-.48,-\i-.47) rectangle (\h+.48,-\i+.47);
+        \node[umber] at (\h,-\i) {$0$};
+      \else
+        \node[printergray] at (\h,-\i) {$1$};
+      \fi
+    \fi
+  }
+  \node[printergray] at (8,-\i) {$\cdots$};
+  \node at (9.4,-\i) {$\s$};
+  \node at (10.7,-\i) {$\dd$};
+}
+\draw[edgegray] (.5,-6.52) -- (11.45,-6.52);
+\node[anchor=east,text=tide] at (0,-7) {Total};
+\foreach \a in {1,...,7} \node at (\a,-7) {$7$};
+\node at (8,-7) {$\cdots$};
+\node at (10.7,-7) {$0$};
+\end{tikzpicture}
+\end{center}
+
+Each column of counts totals seven. The excess in
+each \emph{row} over the ordinary succession of ones
+gives $d_i$. Now consider the square of output
+distances through $42$ in both directions. The
+prescription asks for $7\cdot42^2=12\,348$ triple
+orbits above that square. The two calculations
+are
+\[
+ \begin{array}{lr}
+   \text{Separate changes of the two distances}
+       & 12\,348-19=12\,329\\
+   \text{After paying for the common middle mark}
+       & 12\,329+13=12\,342 .
+ \end{array}
+\]
+There are exactly six places left for the exceptional
+triples. The same answer can be read at once from
+\eqref{ex:threeform}. Only the term $d_0s_2^*=2\cdot3$
+survives in the first sum.
+
+The two private cycles may use eight and nine letters.
+They each need zero exceptional triples. Together with
+the isolated periodic points this gives a $24$-to-one
+rule, including over the blank line.
+

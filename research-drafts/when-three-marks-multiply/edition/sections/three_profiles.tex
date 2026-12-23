@@ -1,0 +1,191 @@
+\section{When three marks multiply}
+\label{ex:threeprofiles}
+
+Take a binary line with at most three ones. Ask for
+a local rule onto these lines with \emph{exactly}
+$M$ inputs over every output. Given the whole list
+of inputs, we may now ask a question that the number
+$M$ alone cannot answer. When there are two ones
+on the output, how many of its inputs are of each
+kind? We will prescribe a fixed finite list of
+allowed answers. Deciding whether such a rule can
+exist will already require arbitrary Diophantine
+arithmetic.
+
+Here are the precise claims. A system is a closed
+translation invariant set of two-sided strings over
+a finite alphabet. A sofic system is given by all
+labels of bi-infinite paths in a finite directed
+graph. A local rule uses a fixed finite window at
+each position. Two rules $f:X\to Y$, $f':X'\to Y'$
+are called conjugate when there are invertible local
+changes of coordinates $h:X\to X'$ and $k:Y\to Y'$
+with $kf=f'h$. They may change \emph{both} the
+inputs and outputs. A fibre is the set of all inputs
+giving one specified output. All multiplicities below
+count strings, regardless of how many paths read them.
+
+\begin{theorem}[Arithmetic with constant fibres]
+\label{ex:arithfibres}
+Let $Y$ be the binary system with at most three ones.
+There exist a fixed $M$, a fixed finite prescription
+of fibre counts described below, and a computable
+increasing sequence $X_t$ of countable sofic systems
+on one fixed alphabet, such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item each $X_t$ uses at most three marks per string,
+ and $X_{t+1}$ adds exactly one orbit of isolated points,
+ \item every rule meeting the prescription is onto
+ and has exactly $M$ preimages of \emph{every} point,
+ \item the set of $t$ admitting such a rule is complete
+ among computably enumerable sets under computable
+ many-one reductions.
+\end{enumerate}
+In particular no algorithm decides the prescribed
+existence problem. Both systems have Cantor--Bendixson
+rank four.
+
+Assume in addition the single-fold Diophantine theorem
+of OpenAI \cite[Theorem 1.1]{ex:single}. For any
+lower semicomputable function
+$F:\mathbb N\to\mathbb N\cup\{\infty\}$ one can choose
+such a fixed prescription and family so that the
+number of \emph{conjugacy classes of rules} at $t$
+is exactly $F(t)$. Here lower semicomputable means
+that the relation $i<F(t)$ is computably enumerable.
+In particular in \textup{(iii)} one can have just
+one conjugacy class at each positive instance.
+\end{theorem}
+
+The first part uses the classical Davis--Putnam--Robinson--%
+Matiyasevich theorem \cite{ex:dprm}. The added single-fold
+input is for counting. The prescription matters.
+The theorem concerns a specified distribution of the
+$M$ lifts among input types. It does not decide the
+problem with the distribution left free.
+
+We give a direct proof including an explicit local
+construction. All the arithmetic will take place in
+the distances between successive marks, distances
+being differences of coordinates and hence positive
+integers.
+
+\subsection{One cycle for each equation}
+
+Use a finite nonempty family of disjoint cycles of
+indices, of pairwise distinct lengths $m\ge7$. Name
+the components by $\lambda$ and usually leave this
+subscript implicit, writing $i$ modulo $m$ within
+one component. There is a different blank background
+for each component. The following marks may appear
+on that background, at arbitrary positive distances:
+\[
+                e_i,\qquad e_i e_{i+1},\qquad
+                           e_i e_{i+1} e_{i+2}.
+ \tag{TM1}\label{ex:threemarkcycle}
+\]
+The marks are distinct letters within a component.
+In addition allow $k_\lambda\ge0$ exceptional orbits
+of triples $e_0 e_0 e_0$, with distance pairs chosen
+in increasing order of their maximum and then
+lexicographically. Only the first $k_\lambda$ pairs
+are used. Thus both distances of an exceptional
+triple are at most $\lceil\sqrt{k_\lambda}\rceil$.
+No equal-letter pair on its own is added.
+
+Put $M=\sum_\lambda m_\lambda$. Pad the periodic set
+to size $M$ with isolated constant strings on separate
+symbols. This defines the source $X(k)$. It is sofic.
+Use paths reading the words in \eqref{ex:threemarkcycle}
+with blank loops between letters and at both ends.
+For each extra triple use a separate path with its
+given spacings and blank loops only at its two ends.
+These paths and the isolated constants give exactly
+the stated strings. Each source and target is
+countable. Removing isolated points repeatedly
+removes first the triples and isolated constants,
+then the pairs, then the single marks, then the
+remaining backgrounds. The limits at each step
+are obtained by sending a mark arbitrarily far out.
+
+\subsection{The observations required of the map}
+
+Choose a positive number $l$ of columns. In each
+component specify binary numbers $z_i^j\in\{0,1\}$
+for $1\le j\le l$ and put
+\[
+                       w_i^j=z_i^j-z_{i+1}^j .
+\]
+Include a private component for each $j$ in which
+only $z_0^j=1$ and all other entries, including the
+other columns, are zero. Give each of these components
+$k_\lambda=0$. They will allow us to recognize
+the separate columns without keeping the names of
+the marks.
+
+Require the following entire list of fibre profiles.
+A row describes the whole fibre at the indicated
+output.
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item The blank output has as preimages all the
+ periodic points.
+ \item An output with one mark has exactly one
+ preimage of each single-letter type $e_i$ over all
+ components.
+ \item At an output with two marks there are only
+ input pairs. For every component and index the
+ number of preimages of type $e_i e_{i+1}$ is either
+ the ordinary profile $1$ everywhere, or the profile
+ \[
+                            1+w_i^j
+ \tag{TM2}\label{ex:threechoices}
+ \]
+ for one common choice of $j$ across the whole input
+ system. Require each listed profile to occur.
+ \item At an output with three marks there are only
+ input triples. Exactly $m_\lambda$ are from component
+ $\lambda$, counting the exceptional triples with the
+ others.
+\end{enumerate}
+The numbers in \eqref{ex:threechoices} are $0,1,2$
+and sum to $m_\lambda$ in each component. Thus every
+fibre has size $M$. These tests have no distance
+parameters, and no constraints on the locations
+of the lifts relative to their output.
+
+By equivariance the profile at a pair depends on
+its distance $h$. Let $x_j$ be the number of positive
+distances at which it has profile $j$ of
+\eqref{ex:threechoices}. We shall prove these are
+finite. On each component set
+\[
+       s_i^*=\sum_j z_i^j x_j,\qquad
+       d_i=s_i^*-s_{i+1}^*=\sum_j w_i^j x_j ,
+\]
+and use the integral quadratic form
+\[
+ \begin{split}
+       Q_\lambda(x)&=\sum_i d_i s_{i+2}^*\\
+           &=-\frac12\sum_i d_i^2-\sum_i d_i d_{i+1}.
+ \end{split}
+ \tag{TM3}\label{ex:threeform}
+\]
+The equality follows from $s_{i+2}^*=s_i^*-d_i-d_{i+1}$
+and $\sum_i d_i s_i^*=\tfrac12\sum_i d_i^2$.
+In particular a private component contributes zero.
+
+\begin{theorem}[Exact distance record]\label{ex:thoned}
+For this prescription the assignment of the vector
+$x$ is a bijection between conjugacy classes of rules
+and positive integer solutions of
+\[
+                          Q_\lambda(x)=k_\lambda
+                             \quad(\text{every }\lambda).
+ \tag{TM4}\label{ex:threeeq}
+\]
+If $L=\sum_j x_j$, the least radius in the specified
+coordinates among rules realizing $x$ is between
+$L/4$ and $C L$, where $C$ depends only on the fixed
+cycles and columns.
+\end{theorem}
+

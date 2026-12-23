@@ -1,0 +1,8 @@
+Matching minima checked against direct subset enumeration: 100
+Two readings of six positions, all small motion vectors: 729
+Classes with 1 surplus (all, finite), 2 surplus (all): 20 19 223
+Nonnegative witness by matching, including a 31-digit solution: passed
+Opposite motions and multiplication gate, integer examples: 625
+All squares and both strips, lifts tested: 104328
+Direct count at all interior slots: 75348
+Signed square prices, bit length: 234 sampled inverse images: 1600

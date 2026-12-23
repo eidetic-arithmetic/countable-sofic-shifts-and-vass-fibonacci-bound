@@ -1,0 +1,173 @@
+\section{Counting every possible factor}
+\label{ex:countfactor}
+
+To what extent can a problem determine its own
+means of solution? In Theorem~\ref{ex:arithfibres}
+we had to tell the map what kinds of lifts to use.
+Now the entire question will be whether its image
+is the given system. We will count \emph{all} ways
+of accomplishing this, up to invertible changes on
+both sides.
+
+\begin{theorem}[The number of factors]
+\label{ex:factorclasses}
+Assume the single-fold theorem
+\cite[Theorem 1.1]{ex:single}. For every lower
+semicomputable $F:\mathbb N\to\mathbb N\cup\{\infty\}$
+there is a fixed target $Y$ and an effective family
+$X_t$, binary countable sofic of rank four, such that
+\[
+       \#\{\text{factor maps }X_t\to Y
+                         \text{ up to conjugacy}\}=F(t).
+\]
+Every factor map has at most two lifts per point.
+Every isolated or periodic point has just one.
+In particular even under the promise of at most
+one conjugacy class of factors the existence problem
+is undecidable.
+\end{theorem}
+
+Here we allow infinitely many two-lift orbits.
+The passage to arbitrary natural-number counts is
+important. Replacing a natural variable by a sum of
+four squares, as in the decision proof, generally
+destroys uniqueness.
+
+\subsection{A nonnegative integer from two matchings}
+
+We build a vertex requiring $X\ge0$ for an integral
+reference value $X$ relative to the origin. At this
+vertex use a cycle with the following output reading
+of length twenty. All four numeric symbols are new,
+distinct letters.
+\[
+ \begin{array}{cccccccccccccccccccc}
+ c&a&b&e&0&c&g&h&f&1&d&a&b&f&2&d&j&k&e&3 .
+ \end{array}
+ \tag{TM27}\label{ex:switchcycle}
+\]
+Only $ab$ repeats among the pairs. Its two occurrences
+have different neighbours on each side, so all triples
+are distinct. The outside pairs \eqref{ex:neighbours}
+at the twenty input positions are all different.
+For example in successive groups of five they are
+\[
+ \begin{array}{ccccc}
+ 3b&ce&a0&bc&eg\\
+ 0h&cf&g1&hd&fa\\
+ 1b&df&a2&bd&fj\\
+ 2k&de&j3&kc&ea .
+ \end{array}
+\]
+Thus every output pair other than $ab$ must use
+its own input index once at every distance. For
+$ab$ there are exactly two matchings, with the
+indices specified here by the two letters read at
+them.
+\[
+\begin{array}{c|cc}
+  & e& f\\ \hline
+ c& ab\text{ (first)}& gh\\
+ d& jk& ab\text{ (second)}
+\end{array}
+\]
+The ordinary matching takes the diagonal. The
+other uses both off-diagonal entries, giving $gh$
+and $jk$ each one more place in addition to its
+own. Let $x$ count the distances with this other
+matching. The four central pair indices, in the
+order of the displayed cycle, therefore have
+\[
+                       d_i=-x,\ x,\ -x,\ x.
+\]
+All other differences vanish. Set the motions by
+comparisons so that they start at the origin and
+have these four differences with $X$ in place of
+$x$. This uses only the origin and $X$ as values.
+Equation \eqref{ex:factorrows} now forces $X=x\ge0$.
+
+By \eqref{ex:threeform} these separated differences
+contribute $-2X^2$. Place also at this vertex a
+pair of hexagons contributing $2X^2$, on disjoint
+letters, with $k_v=0$. Any nonnegative $X$ works,
+using the off-diagonal matching at $X$ distances
+and the previously constructed lists on the hexagons.
+The total price at the vertex is exactly zero.
+No surplus of isolated points has been introduced.
+The only additional two-lift orbits are among the
+single letters and the pair $ab$ at every distance.
+
+\subsection{What the changes of coordinates can forget}
+
+Apply the preceding construction to a finite
+calculation by natural variables, requiring
+nonnegativity in this way. Keep the individual
+vertices reading each variable from
+Section~\ref{ex:hexagon}. Include a vertex of that
+form for the origin itself if needed. We claim that
+\emph{all} factor maps for the resulting systems,
+up to conjugacy, correspond bijectively to the
+nonnegative solutions of the calculation.
+
+Every factor in this calculation is tight.
+Every input cycle is connected by comparisons
+to the origin cycle. Indeed all reference cycles
+are joined to it by their individual reading
+vertices and every other cycle reaches a reference.
+Thus in \eqref{ex:pairinvariant} there is just
+one component constant. Over the letter zero on
+the vertex reading $X$ the difference of the two
+single motions is exactly $X$. Hence all reference
+values are invariants.
+
+Conversely the reference values determine every
+motion up to a common translation. All hexagon
+matchings have just a single index and every such
+singleton set is ordinary. In the twenty-letter
+reading the only nonordinary set is the two
+off-diagonal indices together. Its count at the
+given vertex is $X$. All the remaining one-letter
+cycles and paths have only their ordinary lists.
+Thus the solution determines the complete record
+of Theorem~\ref{ex:tightrecord}. That theorem gives
+the assertion, including all the choices of motions
+of the bridges and fillings of finite squares.
+
+\subsection{Realizing the number}
+
+Apply \cite[Theorem 1.1]{ex:single} to $i<F(t)$.
+Express its polynomial equality by comparing two
+nonnegative calculations as before, with ordinary
+addition, multiplication and equality, $U^2=1$
+and $PU=t$. Require nonnegativity, in particular
+of $U$, so that $U=1$. The graph of the calculation
+has exactly one complete solution per admissible
+$i$. The auxiliary positions used to implement the
+comparisons introduce no further reference values
+to choose. Thus the number of conjugacy classes is
+$F(t)$.
+
+Finally the common binary code preserves this
+number. A continuous invariant function to a
+finite set is constant on each of our two systems.
+It has the same value on a point as on both its
+ends, and the comparisons connect the backgrounds.
+The same holds on their suspensions. Thus each
+phase change of a rule or an automorphism is one
+constant. Every rule can be put at phase zero by
+a translation. In a conjugacy of two phase-preserving
+maps the two automorphisms then have the same phase
+change. Cancel it by a common translation. Restriction
+to phase zero gives a conjugacy of base maps, and
+conversely every such conjugacy extends. This proves
+Theorem~\ref{ex:factorclasses}.
+
+It is the possibility of matching a left neighbour
+to a right neighbour in two ways which has supplied
+the natural numbers. At every distance the same
+two left letters and the same two right letters
+are supplied. Even the number of lifts is fixed.
+Choosing \emph{which} left and right possibilities
+belong to one lift has nevertheless made the entire
+count of realizations programmable.
+

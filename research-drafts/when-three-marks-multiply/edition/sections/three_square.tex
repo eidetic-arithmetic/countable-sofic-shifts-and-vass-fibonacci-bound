@@ -1,0 +1,177 @@
+\section{Counting a square of distances}
+\label{ex:threesquare}
+
+Fix a rule satisfying the prescription. Work in one
+component and let $s_i$ be the displacement to the
+right of a single mark $e_i$ in its output. With
+radius $R$ we have $|s_i|\le R$, since the blank
+maps to the blank. On the input pair at positions
+$0,t$ of type $e_i e_{i+1}$ let the output positions
+be
+\[
+                            P_i(t),\quad P_i(t)+H_i(t).
+\]
+When $t>2R$ the two marks act independently. Thus
+$P_i(t)=s_i$ and $H_i(t)=t+s_{i+1}-s_i$.
+
+Write $g_i(h)$ for the count at output distance $h$
+of lifts of this pair type. Each input distance
+gives a full translation orbit and there is exactly
+one translate over any given position of the output
+pair. Consequently
+\[
+                   g_i(h)=\#\{t\ge1:H_i(t)=h\}.
+\]
+If $h>4R$, no input distance at most $2R$ can yield
+it, and the formula at larger distances gives exactly
+one lift. Thus $L\le4R$. Counting all $H_i(t)$
+through a sufficiently large $A$ now gives
+\[
+     A+s_i-s_{i+1}=\sum_{h=1}^A g_i(h)
+           = A+\sum_j w_i^j x_j=A+d_i .
+ \tag{TM5}\label{ex:threeshifts}
+\]
+Hence $s_i$ differs from $s_i^*$ by a constant on
+this cycle. The counts of the pairs determine relative
+motion. We must still pay for the triples.
+
+\subsection{What crossing two distant cuts costs}
+
+Define the two errors, both zero off a finite set,
+\[
+       \alpha_i(t)=P_i(t)-s_i,\qquad
+       \delta_i(t)=t+s_{i+1}-P_i(t)-H_i(t).
+\]
+On a consecutive input triple starting with $e_i$
+and distances $t,u$, let $h,b$ be the output distances.
+Whenever at least one input distance is sufficiently
+large, locality gives
+\[
+             h=H_i(t)+\alpha_{i+1}(u),\qquad
+             b=H_{i+1}(u)+\delta_i(t).
+ \tag{TM6}\label{ex:twostrips}
+\]
+For large $u$, use the first pair and a separate
+last mark. For large $t$, use a separate first mark
+and the last pair. When both are large the formulas
+agree with the three separate motions.
+
+Count preimage orbits over the square $1\le h,b\le A$
+for $A$ sufficiently large. Ignoring both errors would
+give, by \eqref{ex:threeshifts}, the number
+\[
+           \sum_i(A+d_i)(A+d_{i+1})
+                        = m A^2+\sum_i d_i d_{i+1}.
+\]
+For each fixed $t$ with $\delta_i(t)\ne0$ the actual
+change on the strip of large $u$ is $-\delta_i(t)$.
+Indeed its upper cutoff in $u$ moves exactly that
+many places in the eventual unit progression. The
+same argument for each fixed $u$ on the other strip
+gives $-\alpha_{i+1}(u)$. The bounded rectangle
+where both inputs are short contributes no change
+in the count. For large $A$ both the actual and
+the uncorrected images of this entire rectangle
+are inside the square. This comparison never applies
+\eqref{ex:twostrips} to a possibly illegal small pair
+of distances.
+
+The total of the errors being subtracted is
+\[
+ \begin{split}
+ \sum_{i,t}\bigl(\delta_i(t)+\alpha_i(t)\bigr)
+  &=\sum_i\sum_{t=1}^{A+d_i}\bigl(t-d_i-H_i(t)\bigr)\\
+  &=\sum_i\left(
+     \frac{A(A+1)}2+\frac{d_i-d_i^2}{2}
+                         -\sum_{h=1}^A h\,g_i(h)\right)\\
+  &=-\frac12\sum_i d_i^2 .
+ \end{split}
+ \tag{TM7}\label{ex:sumerrors}
+\]
+In the last line it is essential that $\sum_i g_i(h)=m$
+for each $h$ in this very component. The additional
+$k_\lambda$ isolated triples all reach the square for
+large $A$. Hence the required number $m A^2$ is
+attained precisely when
+\[
+                 k_\lambda+\sum_i d_i d_{i+1}
+                                 +\tfrac12\sum_i d_i^2=0 .
+\]
+This is \eqref{ex:threeeq}. No choice of how to
+place the first output mark of a short pair could
+alter it. Those choices entered the count from
+opposite sides of the square and cancelled.
+
+\subsection{Building a rule at the stated price}
+
+Conversely suppose $x$ is a positive solution.
+Distribute its $L$ exceptional profiles in any order
+on distances $1,\ldots,L$, and set every later
+profile ordinary. For each $i$ list the positive
+integers $h$ in order with $g_i(h)$ copies of $h$.
+Let $H_i(t)$ be the $t$th entry of this list.
+Then
+\[
+ H_i(t)=t-d_i\quad(t>L+d_i),\qquad
+                \delta_i(t)=t-d_i-H_i(t).
+\]
+Use $s_i=s_i^*$ on single marks and $P_i(t)=s_i$
+on pairs. These choices give precisely the prescribed
+pair counts and make $\alpha=0$.
+We have $0\le s_i\le L$, $|d_i|\le L$ and
+$|\delta_i(t)|\le 4L$, with the latter error
+vanishing for $t>2L$.
+
+For ordinary consecutive triples tentatively use
+\eqref{ex:twostrips}, placing the first output at
+$s_i$ relative to the first input. Here $h=H_i(t)$
+is positive but $b$ could be nonpositive at short
+distances. Put $A=8L+2$. Keep this assignment when
+$h>A$ or $b>A$.
+\begin{itemize}
+ \item For $h>A$, there is exactly one $t=h+d_i$
+ per index and $\delta_i(t)=0$. Thus $b$ is positive
+ and each specified $b$ is reached $m$ times over
+ the indices.
+ \item For $b>A$ and $1\le h\le A$, there are
+ $\sum_i g_i(h)=m$ choices of $(i,t)$. For each
+ there is exactly one input $u$, since
+ $b-\delta_i(t)>L$.
+\end{itemize}
+In the remaining domain $1\le h\le A$, $b\le A$,
+include also all tentative values $b\le0$. For each
+$i$ there are $A+d_i$ choices of $t$, and for each
+of these precisely $A+d_{i+1}-\delta_i(t)$ choices
+of $u$. The computation of \eqref{ex:sumerrors},
+now with $\alpha=0$, gives the remaining domain size
+\[
+                  mA^2-Q_\lambda(x)=mA^2-k_\lambda .
+\]
+Add the $k_\lambda$ exceptional triples. Assign this
+finite collection bijectively to $m$ copies of the
+positive square, anchoring the first output at the
+displaced first input as before. Use translation on
+each orbit. All fibres now have the specified sizes
+and types.
+
+For clarity, this prescription is local with radius
+at most a constant times $L$. In the reassigned
+rectangle both input distances are at most $A+5L$.
+The two exceptional input distances are at most
+$\lceil\sqrt{k_\lambda}\rceil\le
+1+\sqrt{m}\,L$ by the first formula of
+\eqref{ex:threeform}. Outside these bounded cases,
+each gap greater than $A+5L$ separates independent
+outputs of the two sides, by the formulas for $H$
+and $\delta$. In particular a long first gap leaves
+the last pair acting from its own displaced first
+place. A long last gap leaves its last mark acting
+alone. Take $D=(20+\max_\lambda m_\lambda)L$.
+Split at gaps exceeding $D$. Groups have span at
+most $2D$, and the output of each is determined by
+that group, within $2D$ of its span. A window of
+radius $6D$ can identify every group capable of
+writing at its centre, including both tests for an
+external gap. This gives the required uniform local
+rule. Isolated periodic inputs go to blank.
+
